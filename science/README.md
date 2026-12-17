@@ -12,6 +12,7 @@ The problem is temporal inverse-correlation discrimination under a quantum-memor
 | [Parallel and full memory](parallel-and-full-memory.md) | Exact strictly parallel and unrestricted sequential benchmarks |
 | [Robustness](robustness.md) | Scope of extensions and imperfect inverse promises |
 | [Resources](resources.md) | Physical control implementation, memory, oracle and sample accounting |
+| [Forward-only spectral recurrence](recurrence-sister.md) | Sister threshold law, explicit compression and likelihood-rank converse under a distinct fixed-unitary promise |
 
 The converse treats the complete conditional state before final readout, not merely a prescribed measurement. The construction retains only the selected low-dimensional quantum register plus a classical flag. An independent-pair hybrid then transfers the one-pair bound to repeated adaptive experiments.
 

@@ -23,5 +23,6 @@ The textbook is the conceptual and mathematical foundation, not the source of th
 - [Parallel and full-memory benchmarks](../science/parallel-and-full-memory.md): separate simultaneous access, cut-limited sequential access, and unrestricted coherent storage.
 - [Robustness](../science/robustness.md): separate exact-design and extension claims from open questions.
 - [Resources](../science/resources.md): understand what physical operations and oracle access actually cost.
+- [Forward-only spectral recurrence](../science/recurrence-sister.md): apply the same coherent cut and block instruments to balanced second versus fourth roots of a single fixed hidden unitary; distinguish the new threshold proof from the original echo law.
 
 The 30 milestones are project-defined, not a syllabus attributed to Watrous. They culminate in auditing exactly what the project proves, where the finite-size gap remains, and what its assumptions rule out.

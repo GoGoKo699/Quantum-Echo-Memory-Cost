@@ -248,6 +248,8 @@ def main():
         if d == 2:
             check_bell_flag(ensemble)
     check_dimension_arithmetic()
+    from verify_recurrence_sister import check as check_recurrence_sister
+    check_recurrence_sister()
     print("All finite checks passed.")
 
 

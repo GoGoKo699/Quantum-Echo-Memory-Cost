@@ -21,6 +21,7 @@ quantum device, or random Haar approximation is required.
 | Attaining cyclic instrument | Execute the dimension-$`r`$ projector instrument and averaged return-probability calculation in dimensions two and three, including the nondivisible $`d=3,r=2`$ case. The independent second average uses the verified one-design marginal. |
 | Full-memory endpoint | Check the Bell-input return probabilities directly for the design ensembles and the unrestricted Choi domination. |
 | Finite-width caveat | At $`d=2,r=1`$, use fresh Bell probes and the retained classical Bell outcome only. The return probabilities are $`1/2`$ and $`1/4`$, confirming that the simple rank-one echo's total variation $`1/6`$ is not the finite optimum. |
+| Spectral recurrence sister | Exact rational conjugacy-class moments reproduce the two-block values, exhaustive dimension-eight aligned three-dimensional block partitions, and the three covariant-compression constructions. This checks a distinct fixed-unitary law, not the inverse-pair ensemble. |
 | Exact arithmetic | Use Python rational arithmetic to check every $`1\le r\le d`$ for $`2\le d\le80`$, the stated finite-width bracket and inequalities, and the scaling of the midpoint-variance bound for representative dilution values. |
 
 The tests are designed to detect incorrect normalizations, crossed versus
@@ -33,7 +34,7 @@ probability inequalities.
 The run reports 24 and 216 group elements; 30 and 54 seeded instrument
 fixtures, respectively; parallel total variation 0.375 and approximately
 0.197530864198; full-memory total variation 0.75 and approximately
-0.888888888889; 3239 exact rational dimension pairs; and the line
+0.888888888889; 3239 exact rational dimension pairs; the recurrence sister rational checks, and the line
 `All finite checks passed.` Roundoff-sized residuals vary with the numerical
 linear-algebra implementation.
 
