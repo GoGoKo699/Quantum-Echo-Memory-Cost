@@ -1,5 +1,69 @@
 # Quantum Echo Memory Cost
 
-We study the quantum memory needed to distinguish two sequential uses of an unknown unitary, followed either by its inverse or by an independent random unitary. For retained dimension $r$ at most $d$, the one-pair distinguishing advantage scales as $r/d$.
+**How much quantum memory must survive between two unknown quantum gates to detect that the second reverses the first?**
 
-The full proof and verification record are in preparation.
+Consider a fresh pair of ordinary $d$-dimensional unitary calls. Under the echo hypothesis, the boxes implement $(U,U^\dagger)$; under the independent hypothesis, they implement $(U,V)$. Each marginal is Haar-random (an exact unitary 2-design also suffices), and the gate labels are hidden. Unlimited classical records and arbitrary fresh local ancillas are allowed, but every accessible coherent system surviving the gap is charged to a joint dimension $r$.
+
+## Main result
+
+For integers $d\ge2$ and $1\le r\le d$, the optimal one-pair total variation $D_r(d)$ obeys
+
+```math
+\frac{dr-1}{d(d+1)}\le D_r(d)\le
+\min\left\{1,\frac{dr+1}{d^2-1}\right\}.
+```
+
+In particular the leading coefficient is sharp, uniformly over this memory range:
+
+```math
+D_r(d)=\frac rd\left(1+O(d^{-1})\right).
+```
+
+With independent hidden draws for every pair, the optimal hard pair budget for false-alarm and missed-detection probabilities each at most one third is
+
+```math
+N_r^*(d)=\Theta(d/r).
+```
+
+This lower bound permits quantum carry between pairs, provided every within-pair cut includes that carry in its memory charge.
+
+For $d=2^n$ and $r=2^k$, the experiment requires order $2^{n-k}$ pairs. Prepare the all-zero state, apply the first box, measure $n-k$ qubits, retain $k$ qubits coherently, reconstruct the measured qubits, and send the resulting register through the second box. Count every return and nonreturn. The exact return probabilities are $p_1=(r+1)/(d+1)$ and $p_0=1/d$. Every pair costs two box calls.
+
+| Access model | One-pair optimal total variation |
+|---|---|
+| Strictly parallel, with arbitrary joint input and readout | $2(d^2-1)/d^4$ (exact) |
+| Sequential, classical record only | Order $1/d$ |
+| Sequential, retained dimension $r$ up to $d$ | Order $r/d$, with leading coefficient one |
+| Sequential, retained dimension at least $d^2$ | $1-1/d^2$ (exact) |
+
+These are comparisons for the same two hidden-channel hypotheses, rather than a general theorem about memory in every quantum process. For intermediate-and-large widths from $d$ to $d^2$, the optimal one-pair error gap $1-D_r(d)$ has order $1/r$. The [diluted-echo extension](science/robustness.md) additionally gives a sharp crossover in pair complexity when inverse events have probability $\lambda$, with classical-only interpair retention.
+
+## Scientific account
+
+- [Model and resource charge](science/model.md)
+- [Arbitrary-instrument converse and attaining compression protocol](science/sequential-frontier.md)
+- [Optimal repeated-pair sample complexity](science/sample-complexity.md)
+- [Parallel benchmark and full-memory endpoint](science/parallel-and-full-memory.md)
+- [Robustness and imperfect inverse correlations](science/robustness.md)
+- [Circuit resources and oracle accounting](science/resources.md)
+- [Related work and attribution](references/RELATED_WORK.md)
+
+**Open questions.** Determine the exact finite-dimensional sequential frontier, including the role of classical Bell flags; establish the appropriate noisy-correlation resource law with unrestricted coherent carry between independent pairs. The leading-order result is not a claim of exact finite-dimensional optimality. The model does not cover arbitrary fixed unknown unitaries reused across pairs.
+
+## Learning and verification
+
+- [Learning route](learning/README.md) — mathematical background, derivations and connections to John Watrous's *The Theory of Quantum Information*.
+- [Thirty milestones](learning/MILESTONES.md)
+- [Worked example](learning/WORKED_EXAMPLE.md)
+- [Reproducing the finite checks](verification/README.md)
+
+```bash
+python -m pip install -r verification/requirements.txt
+python verification/run_all.py
+```
+
+The numerical checks independently enumerate exact low-dimensional unitary designs and test the fourth-moment identities, constructive protocols, and finite-dimensional distinctions. They complement, rather than replace, the general proofs.
+
+## Purpose
+
+This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

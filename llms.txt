@@ -1,0 +1,15 @@
+# Quantum Echo Memory Cost
+
+> Sharp asymptotic coherent-memory frontier for distinguishing two fresh hidden unitary calls related by inversion from independent random calls.
+
+For d >= 2 and 1 <= r <= d, ordinary sequential channel access, hidden Haar or exact 2-design draws, arbitrary fresh ancillas and classical flags, with all accessible quantum systems at the cut charged jointly, gives (dr-1)/(d(d+1)) <= D_r(d) <= min(1,(dr+1)/(d^2-1)). Independent fresh pairs have fixed-error hard sample complexity Theta(d/r), even with interpair coherent carry charged at the next cut. The result is constructive and asymptotically sharp, but not an exact finite-dimensional characterization.
+
+- [Model](science/model.md)
+- [Sequential theorem and proof](science/sequential-frontier.md)
+- [Repeated-pair theorem](science/sample-complexity.md)
+- [Parallel and unrestricted benchmarks](science/parallel-and-full-memory.md)
+- [Robustness scope](science/robustness.md)
+- [Oracle and circuit resources](science/resources.md)
+- [Related work](references/RELATED_WORK.md)
+- [Learning](learning/README.md)
+- [Reproducible checks](verification/README.md)
