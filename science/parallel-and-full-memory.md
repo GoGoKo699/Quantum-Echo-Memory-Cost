@@ -110,7 +110,7 @@ For the upper bound, the eigenvalues of $`J_1`$ in the simultaneous eigenspaces 
 | Exactly one | $`0`$ |
 | Neither | $`1/[d^2(d^2-1)]`$ |
 
-Thus $`J_1\preceq d^2 J_0`$. Every outcome of a sequential tester has nonnegative dependence on positive joint Choi operators: represent each queried channel by its normalized Choi operator, connect its inputs to the tester by Bell-projection teleportation, and multiply the resulting event probability by the fixed dimension factors. All remaining operations, including conditioning on earlier outcomes, are completely positive, so this event functional is positive even on an arbitrary positive joint Choi operator. Equivalently it is a positive process-tester effect. Applying it to the Choi inequality gives
+Thus $`J_1\preceq d^2 J_0`$. Here and below, this inequality is in the positive-semidefinite (Loewner) order. Every outcome of a sequential tester has nonnegative dependence on positive joint Choi operators: represent each queried channel by its normalized Choi operator, connect its inputs to the tester by Bell-projection teleportation, and multiply the resulting event probability by the fixed dimension factors. All remaining operations, including conditioning on earlier outcomes, are completely positive, so this event functional is positive even on an arbitrary positive joint Choi operator. Equivalently it is a positive process-tester effect. Applying it to the Choi inequality gives
 
 ```math
 p_1(E)\le d^2p_0(E)

@@ -15,7 +15,8 @@ R: |0> ----+   +----------------|----------------------+   +--- M_Z
                       classical |  k coherent qubits cross (R)
                                  |
 
-W = U† in H1, or independent V in H0; output success iff all n Z bits are zero.
+W = U† in H1, or independent V in H0.
+Success iff all n Z bits are zero.
 ```
 
 1. Initialize an $`n`$-qubit query register to zero and submit it to the first oracle.
