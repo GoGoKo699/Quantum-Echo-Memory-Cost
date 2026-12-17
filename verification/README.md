@@ -1,0 +1,46 @@
+# Reproducing the finite checks
+
+From the repository root, run the following commands (Python 3.11 or newer):
+
+```bash
+python -m pip install -r verification/requirements.txt
+python verification/run_all.py
+```
+
+The numerical tolerance for the matrix identities is $`10^{-10}`$. The
+random fixture generator has a fixed seed, and no network service, hardware
+quantum device, or random Haar approximation is required.
+
+## What is checked
+
+| Check | Scope and purpose |
+|---|---|
+| Finite oracle ensembles | Enumerate the 24 projective single-qubit and 216 projective single-qutrit Clifford elements by generators. Check unitarity and their one-call normalized Choi averages. These are exact unitary 2-design ensembles represented by floating-point matrices. |
+| Parallel pair | Directly average the normalized two-slot Choi operator over each finite design and compare with the crossed Bell-factor formula, its trace norm, spectrum, and domination by the independent Choi operator. |
+| Sequential testers | Seeded complex isometries generate first-input/idler states, complete instruments, classical flags, independently chosen, flag-dependent second encodings and fresh second ancillas. Compare each complete, unnormalized flag block with the fourth-moment formula, test positivity, normalization and the coherent echo-norm bound. Also check the finite positive-operator likelihood-ratio bound. |
+| Attaining cyclic instrument | Execute the dimension-$`r`$ projector instrument and averaged return-probability calculation in dimensions two and three, including the nondivisible $`d=3,r=2`$ case. The independent second average uses the verified one-design marginal. |
+| Full-memory endpoint | Check the Bell-input return probabilities directly for the design ensembles and the unrestricted Choi domination. |
+| Finite-width caveat | At $`d=2,r=1`$, use fresh Bell probes and the retained classical Bell outcome only. The return probabilities are $`1/2`$ and $`1/4`$, confirming that the simple rank-one echo's total variation $`1/6`$ is not the finite optimum. |
+| Exact arithmetic | Use Python rational arithmetic to check every $`1\le r\le d`$ for $`2\le d\le80`$, the stated finite-width bracket and inequalities, and the scaling of the midpoint-variance bound for representative dilution values. |
+
+The tests are designed to detect incorrect normalizations, crossed versus
+uncrossed Choi indices, omitted outcomes, mistaken phase conventions, incorrect
+finite-dimensional endpoint claims, and incorrect resource-dependent
+probability inequalities.
+
+## Expected outputs
+
+The run reports 24 and 216 group elements; 30 and 54 seeded instrument
+fixtures, respectively; parallel total variation 0.375 and approximately
+0.197530864198; full-memory total variation 0.75 and approximately
+0.888888888889; 3239 exact rational dimension pairs; and the line
+`All finite checks passed.` Roundoff-sized residuals vary with the numerical
+linear-algebra implementation.
+
+The finite checks are consistency tests, not a proof for all dimensions,
+all instruments, or arbitrary interpair adaptation. The general conclusions
+follow from the [scientific account](../science/README.md), including the
+[sequential frontier](../science/sequential-frontier.md) and
+[parallel and full-memory benchmarks](../science/parallel-and-full-memory.md).
+The dilution arithmetic does not certify an arbitrary-coherent-interpair
+divergence bound.

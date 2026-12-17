@@ -1,0 +1,18 @@
+# Scientific account
+
+[Project home](../README.md)
+
+The problem is temporal inverse-correlation discrimination under a quantum-memory dimension cap. Both hypotheses have the same averaged marginal channel. The essential question is how much of the first call must survive coherently to detect the relation between the two calls.
+
+| Route | Result |
+|---|---|
+| [Model](model.md) | Hidden ensembles, access, memory charge and statistical criteria |
+| [Sequential frontier](sequential-frontier.md) | Uniform sharp leading-order width law; arbitrary instruments; explicit rank-compression protocol; finite counterexample |
+| [Sample complexity](sample-complexity.md) | Matching fixed-error hard pair bounds with arbitrary interpair carry subject to the next cut |
+| [Parallel and full memory](parallel-and-full-memory.md) | Exact strictly parallel and unrestricted sequential benchmarks |
+| [Robustness](robustness.md) | Scope of extensions and imperfect inverse promises |
+| [Resources](resources.md) | Physical control implementation, memory, oracle and sample accounting |
+
+The converse treats the complete conditional state before final readout, not merely a prescribed measurement. The construction retains only the selected low-dimensional quantum register plus a classical flag. An independent-pair hybrid then transfers the one-pair bound to repeated adaptive experiments.
+
+See [related work](../references/RELATED_WORK.md) for inherited mathematical tools and the specific contribution relative to nearby work, and [verification](../verification/README.md) for finite checks.
