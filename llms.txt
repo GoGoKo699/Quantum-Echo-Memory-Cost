@@ -13,3 +13,5 @@ For d >= 2 and 1 <= r <= d, ordinary sequential channel access, hidden Haar or e
 - [Related work](references/RELATED_WORK.md)
 - [Learning](learning/README.md)
 - [Reproducible checks](verification/README.md)
+
+Sister result (distinct promise): [Forward-only spectral recurrence](science/recurrence-sister.md) transfers the memory-cut technique to two calls of one fixed hidden unitary with balanced second versus fourth roots. For d=2^n>=4, d/2-5 <= r_min(d) <= d/2 at worst-case success 2/3. The exact d=8,r=3 case is open. The [companion proof](https://github.com/GoGoKo699/Quantum-Recurrence-Query-Depth/blob/a1abb641f8b3e275989e167c298c924a1e893def/science/retained-memory.md) owns the spectral-sector analysis.

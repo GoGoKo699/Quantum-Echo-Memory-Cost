@@ -63,3 +63,7 @@ Trace distance contracts under a common channel. The binary state discrimination
 ## What is new work here?
 
 The book supplies the toolkit above. It does **not** supply the project's precise inverse-versus-independent oracle-pair model, a proof of the cut-constrained upper bound by expanding the fourth unitary moment of a general instrument, its cyclic compression construction, or the stated matching pair-complexity result under charged adaptive interpair carry. Read the project's [model](../science/model.md), [sequential frontier](../science/sequential-frontier.md), and [sample complexity](../science/sample-complexity.md) for the precise derived claims. [Parallel and full-memory benchmarks](../science/parallel-and-full-memory.md) and [robustness](../science/robustness.md) contain further project-specific analyses, with their own scopes and unresolved cases.
+
+## Transfer to a distinct two-forward-call promise
+
+For the [recurrence sister analysis](../science/recurrence-sister.md), use the same state, channel, instrument and discrimination toolkit (Watrous sections 1.1, 2.1–2.3, 3.1 and 3.3, and 7.1–7.2 for the permutation-invariance background). Refining the final measurement to rank-one effects turns each branch into an amplitude with an intermediate Schmidt rank limited by the retained dimension; the conjugacy-class moment then yields a likelihood bound. This is an application of the toolkit, not a theorem in the textbook nor a claim that the inverse-pair moment remains valid for a different oracle promise.

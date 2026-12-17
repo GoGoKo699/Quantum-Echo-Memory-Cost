@@ -50,6 +50,16 @@ These are comparisons for the same two hidden-channel hypotheses, rather than a 
 
 **Open questions.** Determine the exact finite-dimensional sequential frontier, including the role of classical Bell flags; establish the appropriate noisy-correlation resource law with unrestricted coherent carry between independent pairs. The leading-order result is not a claim of exact finite-dimensional optimality. The model does not cover arbitrary fixed unknown unitaries reused across pairs.
 
+## Sister result: fixed spectral recurrence
+
+A separate [forward-only recurrence promise](https://github.com/GoGoKo699/Quantum-Recurrence-Query-Depth) transfers the charged-cut and block compression approach to two calls of the **same** fixed hidden unitary with balanced second versus fourth roots. At worst-case success at least $`2/3`$, for $`d=2^n\ge4`$ the least coherent memory dimension obeys
+
+```math
+d/2-5\le r_{\min}(d)\le d/2.
+```
+
+The [sister analysis](science/recurrence-sister.md) constructs the protocols, explains the transfer of the arbitrary-instrument cut argument and gives exact finite checks. An entangled-first covariant compression achieves $`23/33`$ at $`(d,r)=(4,2)`$ and $`561/830`$ at $`(8,4)`$. The exact $`(8,3)`$ boundary remains open. This is a distinct oracle law; the inverse-versus-independent theorem above and its fresh-pair complexity do not change.
+
 ## Learning and verification
 
 - [Learning route](learning/README.md) — mathematical background, derivations and connections to John Watrous's *The Theory of Quantum Information*.
