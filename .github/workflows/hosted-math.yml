@@ -48,7 +48,7 @@ jobs:
       - name: Probe a representative theorem page
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page README.md --output "$RUNNER_TEMP/hosted-probe"
+          node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page science/model.md --output "$RUNNER_TEMP/hosted-probe"
       - name: Compare every hosted mathematical expression
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"

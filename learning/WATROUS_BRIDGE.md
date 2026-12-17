@@ -36,7 +36,7 @@ In particular, Watrous's Proposition 7.1 (p. 392) describes the symmetric projec
 A 1-design satisfies the first moment identity
 
 ```math
-\mathbb E_U[UXU^\dagger]=\frac{\operatorname{Tr}X}{d}I_d.
+\mathbb E_U[UXU^\dagger]=\frac{\mathrm{Tr}X}{d}I_d.
 ```
 
 Applying it to one part of a joint state replaces that part with $`I_d/d`$, tensor the unchanged reduced state on its reference. The model's hypotheses therefore have identical single-call marginal laws; the hidden **relation** between their two calls must supply the signal.

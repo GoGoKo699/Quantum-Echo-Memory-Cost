@@ -45,7 +45,7 @@ where $`F`$ swaps the two factors. For either projector,
 
 ```math
 \mathbb E[q_x^2]
-=\frac{(\operatorname{Tr}P_x)^2+\operatorname{Tr}(P_x^2)}
+=\frac{(\mathrm{Tr}P_x)^2+\mathrm{Tr}(P_x^2)}
 {d(d+1)}
 =\frac{2^2+2}{4\cdot5}=\frac{3}{10}.
 ```
@@ -64,7 +64,7 @@ The same calculation holds under an exact unitary 2-design, which matches the re
 In the independent case, conditional on the first box and outcome, the second box is an independent 1-design draw. Its average output is maximally mixed, $`I_4/4`$. Therefore
 
 ```math
-p_0=\Pr(\text{return}\mid H_0)=\operatorname{Tr}
+p_0=\Pr(\text{return}\mid H_0)=\mathrm{Tr}
 \left(|00\rangle\langle00|\frac{I_4}{4}\right)
 =\frac14=0.25.
 ```
