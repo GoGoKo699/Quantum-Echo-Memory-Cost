@@ -174,11 +174,11 @@ These are 30 project-defined milestones. The first 12 build standard mathematica
 - **Dependencies:** M09, M10, M12, M13, M24.
 - **Role and source pointers:** Places the sequential memory frontier between structurally different experiments and exposes the unrestricted endpoint. [Parallel and full-memory](../science/parallel-and-full-memory.md).
 
-### M29 — Characterize robustness and unresolved variants
-- **Question:** Which conclusions survive a change of ensemble or inverse-pair reliability, and which require new proof?
-- **Understanding target:** Distinguish exact moment matching from approximate/noisy models; use likelihood-ratio domination, a divergence chain rule and a variance estimate to understand the diluted-ensemble crossover. Check which lower bound uses classical-only interpair retention, and which one still holds with arbitrary quantum carry.
-- **Dependencies:** M12, M24–M28.
-- **Role and source pointers:** Prevents an extension or conjecture from being mistaken for the main theorem. [Robustness](../science/robustness.md).
+### M29 — Detect rare echoes with high confidence
+- **Question:** Can coherent storage across pairs help when most apparent returns happen by chance?
+- **Understanding target:** Calculate the two return probabilities and the crossover. Explain why decomposing two outputs into common states with different weights preserves the gap charge. Use the two positive pieces of the Haar identity to bound the affinity, including the nearly perfect regime.
+- **Dependencies:** M12, M21–M28.
+- **Role and source pointers:** Connect the repeated decision to the full quantum output. [Return test](../science/robustness.md), [adaptive converse](../science/confidence.md), [Watrous bridge](WATROUS_BRIDGE.md).
 
 ### M30 — Audit the whole claim
 - **Question:** Can the result be reconstructed and its limits explained without relying on unproved assumptions?

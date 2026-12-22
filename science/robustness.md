@@ -1,112 +1,85 @@
-# Rare inverse events and implementation sensitivity
+# Detecting rare inverse pairs
 
-The main [sequential frontier](sequential-frontier.md) concerns a fresh hidden inverse pair on every trial under the alternative. An experiment may instead contain a small, unknown-to-the-observer fraction of inverse events. This distinction matters: estimating a vanishing contrast can cost more than detecting a fixed nonzero contrast. The diluted experiment below fixes a known lower contrast parameter and makes every attempted pair count. A separate sensitivity analysis states what simple physical perturbations do to the constructive test.
+A return can signal a genuine echo or arise by chance under independent draws. Can a receiver resolve rare echoes faster by carrying a quantum state from one trial into the next?
 
 ## The diluted ensemble
 
-Fix $`0<\lambda\le1`$. Under hypothesis 0, each fresh pair consists of independent draws $`(U,V)`$. Under hypothesis $`\lambda`$, independently on each pair, the source draws an inverse pair $`(U,U^\dagger)`$ with probability $`\lambda`$ and an independent pair otherwise. The source never announces which event occurred. The known input law is unchanged on either individual call. As before, an exact unitary 2-design may replace Haar draws. No extra source calls or retries are supplied.
+Use the [sequential model](model.md) with integer dimension $`d\ge2`$ and integer gap memory $`r\ge1`$. Under the null every pair contains independent draws. Under the alternative each pair is an inverse pair with probability $`0\lt\lambda\le1`$ and an independent pair otherwise. Pair types are hidden. Draws and types are independent across trials. Between pairs arbitrary quantum processing and storage are allowed. Every accessible quantum system crossing each first-to-second gap counts jointly toward $`r`$, including anything carried from earlier pairs. Classical flags are free.
 
-For this section impose **classical-only retention between different pairs**: at the end of each pair, the tester has only its classical records, not a retained quantum state from previous pairs. Inside a pair it can use the arbitrary instruments and fresh ancillas of the [model](model.md), subject to the same coherent-width charge $`r`$ at the inner cut. Its choice of the next pair's full tester may depend on the whole classical history. This interpair restriction is needed for the two-sided result below.
-
-For integer $`d\ge2`$ and $`1\le r\le d`$, the minimum hard budget of pairs giving both error probabilities at most $`1/3`$ is
+Let $`N_\delta`$ be the minimum hard pair budget for which **each** error is at most $`0\lt\delta\le1/3`$. There are two ordinary calls per pair. Define
 
 ```math
-N_\lambda(d,r)
-=\Theta\!\left(\frac{d}{\lambda r}
-+\frac{d}{\lambda^2r^2}\right).
+m=\min\{r,d^2\},\qquad
+\alpha=\min\{1,r/d\}.
 ```
 
-The constants are uniform in all three parameters. It describes a crossover at $`\lambda r`$ of order one: rare returns are dominant when the inverse contribution is larger than the independent return background; the small-contrast contribution instead requires detecting a small shift on top of the background.
-
-### Universal per-pair information bounds
-
-Fix any classical history available at the start of a pair and choose the tester prescribed at that history. Let $`p_0,p_1`$ be its complete record distributions for independent and exact inverse draws. The diluted distribution is
+**Fixed error.** Uniformly in dimension, width and contrast,
 
 ```math
-p_\lambda=(1-\lambda)p_0+\lambda p_1.
+N_{1/3}=\Theta\!\left(
+\frac{1}{\lambda\alpha}
++\frac{1}{\lambda^2\alpha m}
+\right).
 ```
 
-The [sequential opposite-hypothesis trace-distance bound](sequential-frontier.md) holds for every final readout of this tester and implies
+For $`r\le d`$ the terms are $`d/(\lambda r)`$ and $`d/(\lambda^2 r^2)`$. For $`r\ge d`$ they become $`1/\lambda`$ and $`1/(\lambda^2 m)`$. The crossover occurs at $`\lambda m=1`$. Below it the task is to resolve a small excess over the background. Above it the cost is set by waiting for enough genuine returns. Measuring one bit after each pair achieves both orders. Coherent adaptation across pairs cannot improve either scaling.
 
-```math
-\mathrm{TV}(p_1,p_0)\le u(d,r),\qquad
-u(d,r)=\min\{1,(dr+1)/(d^2-1)\}.
-```
+For example, with $`d=1024`$ and $`r=16`$, both terms are 1024 at contrast $`1/16`$. Reducing contrast to $`1/64`$ increases the first to 4096 and the second to 16384. These numbers give the scales in the bound. The theorem leaves the exact trial count open.
 
-The [likelihood-ratio lemma](parallel-and-full-memory.md#larger-memories-before-the-unrestricted-endpoint) gives domination $`p_1\le\kappa(d,r)p_0`$ as measures, with $`\kappa\le r+1`$. Thus $`p_1`$ is absolutely continuous with respect to $`p_0`$. Write $`z=dp_1/dp_0`$. For the positive and negative parts of $`z-1`$, their $`p_0`$ integrals are both $`\mathrm{TV}(p_1,p_0)`$. Since $`0\le z\le\kappa`$ almost surely, the chi-square divergence obeys
+## A return test for any confidence
 
-```math
-\begin{aligned}
-\chi^2(p_1\Vert p_0)&=\int (z-1)^2\,dp_0\\
-&\le (\kappa-1)\int(z-1)_+\,dp_0
-+\int(1-z)_+\,dp_0\\
-&=\kappa\,\mathrm{TV}(p_1,p_0)\le\kappa u.
-\end{aligned}
-```
+Let $`p_0`$ denote the independent return probability and $`p_1`$ the return probability on a true inverse pair.
 
-Dilution multiplies the centered likelihood ratio by $`\lambda`$. Consequently
+- For $`r\le d`$, use the [cyclic rank projection](sequential-frontier.md#achieving-the-leading-coefficient). Then $`p_0=1/d`$ and $`p_1=(r+1)/(d+1)`$.
+- For $`r\ge d`$, use the [restricted idler](parallel-and-full-memory.md#larger-memories-before-the-unrestricted-endpoint) of dimension $`s=\lfloor m/d\rfloor`$. This costs $`ds\le r`$ levels. Then $`p_0=1/(ds)`$ and $`p_1=1`$. The formulas agree at $`r=d`$.
 
-```math
-\mathrm{TV}(p_\lambda,p_0)\le\lambda u,\qquad
-D_{\mathrm{KL}}(p_\lambda\Vert p_0)
-\le\log(1+\chi^2(p_\lambda\Vert p_0))
-\le\lambda^2\kappa u.
-```
-
-The logarithm here is natural. The first inequality for relative entropy follows by Jensen's inequality applied to the logarithm of the likelihood ratio under $`p_\lambda`$. For $`1\le r\le d`$, one has $`u\le 2r/d`$ and $`\kappa\le2r`$, so this bounds relative entropy by $`4\lambda^2 r^2/d`$. Crucially, these are bounds uniform over the tester selected at a given history; no assumption of independent measurement outcomes from an adaptive tester is required.
-
-### Repeated testing converse
-
-Let $`P_\lambda^{(N)},P_0^{(N)}`$ be complete classical history distributions under an adaptive protocol of hard budget $`N`$. The total-variation hybrid replacing pairs one at a time, and the relative-entropy chain rule along the classical histories, imply
+The diluted return probability and the Bhattacharyya coefficient of the two binary laws are
 
 ```math
 \begin{aligned}
-\mathrm{TV}(P_\lambda^{(N)},P_0^{(N)})&\le 2N\lambda r/d,\\
-D_{\mathrm{KL}}(P_\lambda^{(N)}\Vert P_0^{(N)})
-&\le 4N\lambda^2 r^2/d.
+p_\lambda&=p_0+\lambda(p_1-p_0),\\
+G&=\sqrt{p_0p_\lambda}
++\sqrt{(1-p_0)(1-p_\lambda)}.
 \end{aligned}
 ```
 
-The chain rule holds because at the same classical history the corresponding conditional experiment is identical except for the hidden source law. A prior-dependent quantum state from preceding pairs would not meet this condition; this is why that proof does not cover arbitrary quantum interpair carry.
-
-The two individual error requirements imply a total variation of at least $`1/3`$. Pinsker's inequality therefore also requires a relative entropy of at least $`2/9`$. We obtain both bounds
+**Confidence theorem.** For all parameters above, with universal implicit constants and natural logarithms,
 
 ```math
-N\ge \frac{d}{6\lambda r},\qquad
-N\ge \frac{d}{18\lambda^2r^2}.
+\boxed{
+N_\delta=\Theta\!\left(
+1+\frac{\ln(1/\delta)}{-\ln G}
+\right).
+}
 ```
 
-A protocol stopping early can be padded with unused pairs and its stored decision kept unchanged, so the lower bound applies to a hard cap as stated.
+Here $`0\lt G\lt1`$. The denominator uses the **achievable** return probabilities, even though the return test need not maximize one-pair distinguishability. Repeating a fixed-error decision can waste information. At $`r=d`$ and $`\lambda=1`$, for instance, $`G=1/\sqrt d`$. Accepting an echo only if every trial returns gives zero misses and false-alarm probability $`d^{-N}`$ in $`N`$ trials.
 
-Even **without** the classical interpair restriction, the trace-distance hybrid can still change one pair at a time, provided every changed pair charges all quantum systems that survive its inner gap. Its prefix is common when that hybrid step is compared, and the common suffix contracts trace distance. This proves the lower bound of order $`d/(\lambda r)`$, but the additional quadratic term in the general quantum-interpair case is not established here.
+### Achievability
 
-### Constructive protocol and matching order
-
-Use the rank-$`r`$ echo construction independently on each pair, retain all of its trial scores, and count returns to the initial probe state. For powers of two this is just a partial computational-basis measurement after the first box and a return measurement after the second. Under hypothesis 0 the return probability is $`p_0=1/d`$. Under hypothesis $`\lambda`$ it is
+Repeat independently. Choose the more likely hypothesis for the observed return count, breaking ties in favor of the alternative. The sum of the two errors is the sum of the smaller likelihoods over all bit strings. Bound each minimum by the geometric mean. The resulting sum factors as $`G^N`$, so
 
 ```math
-p_\lambda=\frac1d+\lambda\Delta,\qquad
-\Delta=\frac{dr-1}{d(d+1)}.
+N=\left\lceil\frac{\ln(1/\delta)}{-\ln G}\right\rceil
 ```
 
-In the stated range, $`r/(3d)\le\Delta\le r/d`$. Decide from whether the average return frequency exceeds the midpoint of its two known means. The variance of a single return bit is at most $`p_\lambda\le (1+\lambda r)/d`$ under either hypothesis. Chebyshev's inequality gives each error at most
+suffices. The decision is monotone in the count, so the same guarantee holds if $`\lambda`$ is only a known positive lower bound on a fixed contrast. Choosing equality gives the corresponding worst-case converse. The protocol uses a classical count and no quantum storage between pairs.
+
+### Why these scales appear
+
+Set $`x=\min\{\lambda\alpha,\lambda^2\alpha m\}`$. The formulas give $`p_0\le2\alpha/m`$ and $`\alpha/3\le p_1-p_0\le\alpha`$. The first term of the squared Hellinger distance alone gives
 
 ```math
-\frac{36d(1+\lambda r)}{N\lambda^2r^2}.
+\begin{aligned}
+1-G&\ge\tfrac12(\sqrt{p_\lambda}-\sqrt{p_0})^2\\
+&\ge\frac{\lambda^2\alpha}{72(2/m+\lambda)}
+\ge\frac{x}{216}.
+\end{aligned}
 ```
 
-The hard cap
+In the other direction the squared root differences sum to at most twice the total variation, giving $`1-G\le\lambda\alpha`$. Bounding each squared difference by the squared probability change divided by the null probability of that outcome also gives $`1-G\le\lambda^2\alpha m`$, since $`p_0\ge\alpha/m`$ and $`p_0\le1/2`$. Thus $`1-G=\Theta(x)`$. If $`G\ge1/2`$, then $`-\ln G=\Theta(x)`$. Otherwise $`x\ge1/2`$ and one needs only constant order at fixed error. This recovers the fixed-error formula because $`1/x`$ is the maximum of its two terms.
 
-```math
-N=\left\lceil108\!\left(\frac{d}{\lambda r}+
-\frac{d}{\lambda^2r^2}\right)\right\rceil
-```
-
-is therefore sufficient. This proof requires no postselection. The maximum number of physical calls is $`2N`$ including nonreturns. The same test works if the alternative is an unknown *fixed* dilution probability at least the stated positive lower bound $`\lambda`$: the return-count distributions are monotonically increasing in the true probability. The converse still applies by choosing equality.
-
-At $`\lambda=1`$ the quadratic term is never larger than the linear term in order, consistently with the [main pair-complexity result](sample-complexity.md).
-
-The same mechanism has a simple extension to larger memory. For $`d\le r\le d^2`$, the [restricted-idler construction](parallel-and-full-memory.md#larger-memories-before-the-unrestricted-endpoint) has independent return probability $`1/(d\lfloor r/d\rfloor)`$, of order $`1/r`$, and unit return probability under a true inverse pair. The respective upper bounds $`u\le1`$ and $`\kappa\le r+1`$ in the same converse, and a midpoint test of the same type, yield the classical-interpair order $`\Theta(1/\lambda+1/(\lambda^2r))`$. At still larger width substitute $`d^2`$ for $`r`$, because the unrestricted Choi domination coefficient is $`d^2`$, achieved by the full Bell echo. These are repeated diluted tests, not finite-width exact one-pair optimizers.
+The [coherent-carry converse](confidence.md) proves the matching lower bound. It accounts for noncommuting states entering later pairs under different hypotheses, including the regime where the return test is nearly perfect.
 
 ## Calibration and retention sensitivity
 
@@ -123,7 +96,7 @@ Suppose the correlated pair uses a second physical channel $`\widetilde{\mathcal
 
 All other operations and source draws remain ideal. Every one-pair tester, even one with a fresh reference, then changes its correlated-pair output state by trace distance at most $`\varepsilon`$: insert the diamond-norm bound at the second call, and contract through subsequent operations. Averaging over draws preserves the bound. For a diluted correlated pair, the corresponding bound is $`\lambda\varepsilon`$. Over a hard budget of $`N`$ independent pairs, replacing one physical second call at a time bounds the difference in final decision probabilities by $`N\lambda\varepsilon`$, irrespective of adaptive controls.
 
-For the explicit independent-trial echo count, a more targeted argument uses its return probability. If $`\varepsilon`$ is below half the ideal return gap $`\Delta`$, the error reduces the return gap by at most half. A threshold chosen conservatively from the lower bound $`\Delta-\varepsilon`$ therefore still detects the diluted alternative in the same order of trials: the gap remains of order $`\lambda r/d`$ and the return probability remains bounded by a constant times $`(1+\lambda r)/d`$. This statement assumes the independent-pair null and each trial's hardware operation obey the supplied model; in particular the perturbation does not introduce hidden cross-pair correlations. If both hypotheses have faulty channels, one must also bound the null shift and maintain separation between their return probabilities.
+For the cyclic return count at $`r\le d`$ and fixed target error $`1/3`$, write $`\Delta=p_1-p_0`$. If $`\varepsilon`$ is below half the ideal return gap $`\Delta`$, the error reduces the return gap by at most half. A threshold chosen conservatively from the lower bound $`\Delta-\varepsilon`$ therefore still detects the diluted alternative in the same order of trials: the gap remains of order $`\lambda r/d`$ and the return probability remains bounded by a constant times $`(1+\lambda r)/d`$. This statement assumes the independent-pair null and each trial's hardware operation obey the supplied model; in particular the perturbation does not introduce hidden cross-pair correlations. If both hypotheses have faulty channels, one must also bound the null shift and maintain separation between their return probabilities.
 
 A fixed diamond error does not in general preserve the small-width scaling uniformly as the dimension grows. These are quantified sensitivity bounds, not a fault-tolerance result.
 
