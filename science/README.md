@@ -10,10 +10,11 @@ The problem is temporal inverse-correlation discrimination under a quantum-memor
 | [Sequential frontier](sequential-frontier.md) | Uniform sharp leading-order width law; arbitrary instruments; explicit rank-compression protocol; finite counterexample |
 | [Sample complexity](sample-complexity.md) | Matching fixed-error hard pair bounds with arbitrary interpair carry subject to the next cut |
 | [Parallel and full memory](parallel-and-full-memory.md) | Exact strictly parallel and unrestricted sequential benchmarks |
-| [Robustness](robustness.md) | Scope of extensions and imperfect inverse promises |
+| [Rare inverse events](robustness.md) | Optimal return-count scaling at every contrast, width and confidence, plus separate hardware sensitivity bounds |
+| [Coherent-carry converse](confidence.md) | Control of noncommuting output states and a reverse-test argument across adaptive trials |
 | [Resources](resources.md) | Physical control implementation, memory, oracle and sample accounting |
 | [Forward-only spectral recurrence](recurrence-sister.md) | Sister threshold law, explicit compression and likelihood-rank converse under a distinct fixed-unitary promise |
 
-The converse treats the complete conditional state before final readout, not merely a prescribed measurement. The construction retains only the selected low-dimensional quantum register plus a classical flag. An independent-pair hybrid then transfers the one-pair bound to repeated adaptive experiments.
+The converse treats the complete conditional state before final readout, not merely a prescribed measurement. The construction retains only the selected low-dimensional quantum register plus a classical flag. An independent-pair hybrid then transfers the one-pair bound to repeated adaptive experiments at unit contrast. With rare echoes the receiver must resolve a small change over chance returns. The confidence proof follows both parts of the moment identity through every trial.
 
 See [related work](../references/RELATED_WORK.md) for inherited mathematical tools and the specific contribution relative to nearby work, and [verification](../verification/README.md) for finite checks.

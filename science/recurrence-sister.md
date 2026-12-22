@@ -36,7 +36,7 @@ These finite probabilities are not the inverse-echo return probabilities in the 
 The first-call side can do better at finite dimensions by using a maximally entangled probe. Write normalized vectorized unitaries as $`|U\rangle\!\rangle/\sqrt d`$. Both spectral promises have $`\mathrm{tr}U=0`$. Let $`K`$ select the $`r`$ matrix entries $`U_{i0}`$ for $`1\le i\le r\le d-1`$, and let $`R_g`$ be conjugation by the known unitary $`g`$ on vectorized matrices. Use the continuously flagged Kraus density
 
 ```math
-K_g=\sqrt{\frac{d^2-1}{r}}\,K R_g^\dagger .
+K_g=\sqrt{(d^2-1)/r}\,K R_g^\dagger .
 ```
 
 The conjugation representation on traceless matrices is irreducible, so Haar averaging gives

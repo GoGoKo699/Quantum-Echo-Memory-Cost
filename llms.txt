@@ -8,10 +8,11 @@ For d >= 2 and 1 <= r <= d, ordinary sequential channel access, hidden Haar or e
 - [Sequential theorem and proof](science/sequential-frontier.md)
 - [Repeated-pair theorem](science/sample-complexity.md)
 - [Parallel and unrestricted benchmarks](science/parallel-and-full-memory.md)
-- [Robustness scope](science/robustness.md)
+- [Rare inverse events and high confidence](science/robustness.md) gives the return-bit distributions and the optimal hard budget Theta(1 + ln(1/delta)/(-ln G)) at every width and contrast, where G is their Bhattacharyya coefficient. For r <= d and error 1/3 this is Theta(d/(lambda r)+d/(lambda^2 r^2)).
+- [Coherent-carry converse](science/confidence.md) bounds both signed parts of the fourth moment relative to the null and uses reverse tests across fresh pairs. Quantum carry is included in every inner cut. Distinguish dilution from gate errors or memory noise.
 - [Oracle and circuit resources](science/resources.md)
 - [Related work](references/RELATED_WORK.md)
-- [Learning](learning/README.md)
+- [Learning](learning/README.md) · [Thirty milestones](learning/MILESTONES.md) · [Watrous bridge](learning/WATROUS_BRIDGE.md)
 - [Reproducible checks](verification/README.md)
 
 Sister result (distinct promise): [Forward-only spectral recurrence](science/recurrence-sister.md) transfers the memory-cut technique to two calls of one fixed hidden unitary with balanced second versus fourth roots. For d=2^n>=4, d/2-5 <= r_min(d) <= d/2 at worst-case success 2/3. The exact d=8,r=3 case is open. The [companion proof](https://github.com/GoGoKo699/Quantum-Recurrence-Query-Depth/blob/a1abb641f8b3e275989e167c298c924a1e893def/science/retained-memory.md) owns the spectral-sector analysis.

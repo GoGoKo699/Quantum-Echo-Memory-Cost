@@ -59,7 +59,7 @@ After the first call and second-input preparation the unnormalized conditional v
 
 ```math
 |f_1(U)\rangle=
-\sum_{i,j,a,b} U_{ij}\overline{U_{ba}}\,
+\sum_{i,j,a,b} U_{ij}\overline{U}_{ba}\,
  |a\rangle|w_{ij,b}\rangle .
 ```
 
@@ -77,7 +77,7 @@ For $`d\ge2`$ the mixed fourth moment identity of the Haar measure is
 ```math
 \begin{aligned}
 &\mathbb E\,[U_{i_1j_1}U_{i_2j_2}
- \overline{U_{k_1l_1}}\overline{U_{k_2l_2}}]\\
+ \overline{U}_{k_1l_1}\overline{U}_{k_2l_2}]\\
 &=\frac{
  \delta_{i_1k_1}\delta_{i_2k_2}\delta_{j_1l_1}\delta_{j_2l_2}
  +\delta_{i_1k_2}\delta_{i_2k_1}\delta_{j_1l_2}\delta_{j_2l_1}

@@ -36,7 +36,26 @@ For $d=2^n$ and $r=2^k$, the experiment requires order $2^{n-k}$ pairs. Prepare 
 | Sequential, retained dimension $r$ up to $d$ | Order $r/d$, with leading coefficient one |
 | Sequential, retained dimension at least $d^2$ | $1-1/d^2$ (exact) |
 
-These are comparisons for the same two hidden-channel hypotheses, rather than a general theorem about memory in every quantum process. For intermediate-and-large widths from $d$ to $d^2$, the optimal one-pair error gap $1-D_r(d)$ has order $1/r$. The [diluted-echo extension](science/robustness.md) additionally gives a sharp crossover in pair complexity when inverse events have probability $\lambda$, with classical-only interpair retention.
+For widths from $d$ to $d^2$, the optimal one-pair gap $1-D_r(d)$ has order $1/r$.
+
+## When only a fraction of pairs are echoes
+
+Suppose the alternative independently supplies a true inverse pair with probability $`0\lt\lambda\le1`$ on each trial and independent gates otherwise. The receiver never sees which trials are genuine. For $`1\le r\le d`$, the minimum number of pairs for both errors at most one third is
+
+```math
+\Theta\!\left(\frac{d}{\lambda r}+
+\frac{d}{\lambda^2r^2}\right).
+```
+
+Doubling memory reduces the dominant term by a factor of four when both widths stay below the crossover $`\lambda r=1`$. Above it, doubling memory halves the dominant term while $`r\le d`$. The same independent return test achieves the optimal order even against receivers carrying quantum states across trials.
+
+The [all-width theorem](science/robustness.md) also gives the cost of driving both errors down to $`\delta`$. Let $`G`$ be the Bhattacharyya coefficient of the two return-bit distributions. For every width and $`0\lt\delta\le1/3`$ the optimal hard pair budget is
+
+```math
+\Theta\!\left(1+\frac{\ln(1/\delta)}{-\ln G}\right).
+```
+
+The [converse](science/confidence.md) tracks the information in the entire retained state. At full probe width and unit contrast, a single return already has false-alarm probability $`1/d`$ and zero misses.
 
 ## Scientific account
 
@@ -48,7 +67,7 @@ These are comparisons for the same two hidden-channel hypotheses, rather than a 
 - [Circuit resources and oracle accounting](science/resources.md)
 - [Related work and attribution](references/RELATED_WORK.md)
 
-**Open questions.** Determine the exact finite-dimensional sequential frontier, including the role of classical Bell flags; establish the appropriate noisy-correlation resource law with unrestricted coherent carry between independent pairs. The leading-order result is not a claim of exact finite-dimensional optimality. The model does not cover arbitrary fixed unknown unitaries reused across pairs.
+**Open questions.** Determine the exact finite-dimensional sequential frontier, including the role of classical Bell flags, and the optimal finite-sample error tradeoff. The leading-order result is not a claim of exact finite-dimensional optimality. The model does not cover arbitrary fixed unknown unitaries reused across pairs.
 
 ## Sister result: fixed spectral recurrence
 

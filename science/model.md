@@ -67,7 +67,9 @@ The leading behavior is $`D_r(d)=(r/d)(1+O(1/d))`$ uniformly in this range. The 
 
 ### Repeated independent pairs
 
-The optimal hard pair count at fixed error is $`\Theta(d/r)`$, even if coherent state is carried between pairs, with every within-pair cut charged. For $`d=2^n`$, $`r=2^k`$, the scale is $`2^{n-k}`$. See [sample complexity](sample-complexity.md).
+For $`1\le r\le d`$ the optimal hard pair count at fixed error is $`\Theta(d/r)`$, even if coherent state is carried between pairs, with every within-pair cut charged. For $`d=2^n`$, $`r=2^k`$, the scale is $`2^{n-k}`$. See [sample complexity](sample-complexity.md).
+
+The [diluted experiment](robustness.md) allows the alternative to mix independent and true inverse pairs with fixed hidden inverse probability $`\lambda`$. It also treats every width and both errors bounded by $`0\lt\delta\le1/3`$. The [adaptive bound](confidence.md) imposes the same within-pair charge throughout.
 
 ### Access timing
 

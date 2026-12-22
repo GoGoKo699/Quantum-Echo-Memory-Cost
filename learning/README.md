@@ -21,7 +21,7 @@ The textbook is the conceptual and mathematical foundation, not the source of th
 - [Sequential frontier](../science/sequential-frontier.md): construct a feasible tester and prove a matching asymptotic obstruction for arbitrary instruments.
 - [Sample complexity](../science/sample-complexity.md): translate distinguishability into a charged number of pairs; account for adaptations across independent pairs.
 - [Parallel and full-memory benchmarks](../science/parallel-and-full-memory.md): separate simultaneous access, cut-limited sequential access, and unrestricted coherent storage.
-- [Robustness](../science/robustness.md): separate exact-design and extension claims from open questions.
+- [Rare inverse events](../science/robustness.md) and [coherent carry](../science/confidence.md) explain when background returns dominate and how to follow the state across trials.
 - [Resources](../science/resources.md): understand what physical operations and oracle access actually cost.
 - [Forward-only spectral recurrence](../science/recurrence-sister.md): apply the same coherent cut and block instruments to balanced second versus fourth roots of a single fixed hidden unitary; distinguish the new threshold proof from the original echo law.
 

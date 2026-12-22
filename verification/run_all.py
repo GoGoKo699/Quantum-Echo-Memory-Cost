@@ -112,6 +112,79 @@ def check_parallel(d, ensemble):
     )
 
 
+CONTRASTS = (0.01, 0.25, 0.8, 1.0)
+
+
+def check_reverse_step(null, inverse, pos, loss, r):
+    """One unnormalized flag block. Use the Clifford average for the alternative."""
+    assert np.linalg.eigvalsh(2*r*null - pos).min() >= -ATOL
+    assert np.linalg.eigvalsh(3*null - loss).min() >= -ATOL
+    mass, vectors = np.linalg.eigh(null)
+    keep = mass > 1e-13
+    root = vectors[:, keep] * np.sqrt(mass[keep])
+    whitening = vectors[:, keep] / np.sqrt(mass[keep])
+    close(root @ root.conj().T, null, "support restriction")
+    values = []
+    for lam in CONTRASTS:
+        alt = (1-lam)*null + lam*inverse
+        k, basis = np.linalg.eigh(whitening.conj().T @ alt @ whitening)
+        assert k.min() >= -1e-8
+        # Columns encode the common states multiplied by square roots of
+        # their null weights. This includes the probability of this flag.
+        columns = root @ basis
+        close(columns @ columns.conj().T, null, "reverse null")
+        close((columns*k) @ columns.conj().T, alt, "reverse alternative")
+        q = np.linalg.norm(columns, axis=0)**2
+        values.append(q @ np.sqrt(np.maximum(k, 0)))
+    return np.array(values)
+
+
+def return_law(d, r, lam):
+    if r <= d:
+        p0, p1 = 1/d, (r+1)/(d+1)
+    else:
+        p0, p1 = 1/(d*min(r//d, d)), 1.
+    return p0, p0 + lam*(p1-p0)
+
+
+def coefficient(p, q):
+    return np.sqrt(p*q) + np.sqrt((1-p)*(1-q))
+
+
+def check_affinities(d, r, affinities):
+    alpha, m = min(1, r/d), min(r, d*d)
+    for lam, f in zip(CONTRASTS, affinities):
+        g = coefficient(*return_law(d, r, lam))
+        x = min(lam*alpha, lam**2*alpha*m)
+        assert 1-f <= 24*x + ATOL
+        assert f >= max(np.sqrt(1-lam), 1/np.sqrt(m+1)) - ATOL
+        assert 1-alpha <= 7*np.sqrt(f) + ATOL
+        assert g <= 6*f**0.25 + ATOL
+
+
+def check_confidence():
+    from math import comb
+    count = 0
+    for d in (2, 3, 4, 16, 64, 1024):
+        for r in sorted({1, d//2, d-1, d, d+1, d*d-1, d*d, d*d+1}):
+            for lam in CONTRASTS:
+                p, q = return_law(d, r, lam)
+                g = coefficient(p, q)
+                alpha, m = min(1, r/d), min(r, d*d)
+                x = min(lam*alpha, lam**2*alpha*m)
+                assert x/216 - ATOL <= 1-g <= x + ATOL
+                for n in (1, 3, 12):
+                    # Enumerate count likelihoods including zero-probability tails.
+                    def probs(t):
+                        return np.array([comb(n, j)*t**j*(1-t)**(n-j)
+                                         for j in range(n+1)])
+                    null, alt = probs(p), probs(q)
+                    close(np.sqrt(null*alt).sum(), g**n, "product affinity")
+                    assert np.minimum(null, alt).sum() <= g**n + ATOL
+                    count += 1
+    print(f"{count} return-count laws checked, including full and excess widths.")
+
+
 def check_sequential(d, ensemble, rng):
     """General first pure input, a four-outcome instrument and flag-dependent
     second encoding with a fresh idler; compare complete unnormalized
@@ -129,6 +202,7 @@ def check_sequential(d, ensemble, rng):
             side = max(d + 1, (r + d - 1) // d)
             w_enc = [isometry(d*side, r, rng).reshape(d, side, r) for _ in range(m)]
             mass0 = mass1 = e_mass = tv = 0.
+            affinities = np.zeros(len(CONTRASTS))
             for x in range(m):
                 v = np.einsum("mic,jc->ijm", k[x], psi)
                 w = np.einsum("bsm,ijm->ijbs", w_enc[x], v)
@@ -155,6 +229,9 @@ def check_sequential(d, ensemble, rng):
                 kappa = r + 1 - (r - 1) / (d*d - 1)
                 assert np.linalg.eigvalsh(kappa*rho0 - actual).min() >= -ATOL
 
+                pos = (rho0 + outer(e)) / (d*d-1)
+                loss = (a+b) / (d*(d*d-1))
+                affinities += check_reverse_step(rho0, actual, pos, loss, r)
                 tv += trace_norm(dif)/2
                 e_mass += np.vdot(e,e).real
                 mass0 += np.trace(rho0).real
@@ -163,6 +240,7 @@ def check_sequential(d, ensemble, rng):
             close(mass1, 1., "inverse total probability")
             assert e_mass <= r*d + ATOL
             assert tv <= min(1., (1+r*d)/(d*d-1)) + ATOL
+            check_affinities(d, r, affinities)
             fixtures += 1
     print(f"d={d}: {fixtures} seeded instrument fixtures (r through d²); max Frobenius error={maxerr:.3e}")
 
@@ -248,6 +326,7 @@ def main():
         if d == 2:
             check_bell_flag(ensemble)
     check_dimension_arithmetic()
+    check_confidence()
     from verify_recurrence_sister import check as check_recurrence_sister
     check_recurrence_sister()
     print("All finite checks passed.")

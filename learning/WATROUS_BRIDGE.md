@@ -29,7 +29,7 @@ In particular, Watrous's Proposition 7.1 (p. 392) describes the symmetric projec
 - Watrous's completely bounded trace norm (often called the diamond norm) optimizes over auxiliary systems. When using the unnormalized Choi operator $`J(\Phi)`$ for a channel with input dimension $`d`$, the normalized maximally entangled input gives $`J(\Phi)/d`$. Do not replace a diamond-norm optimization by evaluation on one input without a proof of optimality.
 - The memory parameter $`r`$ is the **dimension** of all accessible coherent systems jointly crossing the inner gap, not a number of qubits. For $`r=2^k`$, the coherent cost is $`k`$ qubits. A classical flag is not a coherent system.
 
-## Four essential transitions
+## Five essential transitions
 
 ### 1. A completely depolarizing marginal
 
@@ -54,15 +54,21 @@ where $`F`$ swaps the two copies. The coefficient follows from trace one and the
 
 ### 3. A refined quantum instrument
 
-The general instrument can be described by Kraus maps $`K_x`$ after making hidden Kraus labels into explicit classical flags (a permissible strengthening for an upper bound). Their completeness relation is $`\sum_xK_x^\dagger K_x=I`$. Conditioned on a flag, all surviving coherent data factor through a space of dimension at most $`r`$. An isometry can represent later known controls, with fresh ancillary systems. That representation preserves the cut constraint; it does not give permission to carry an extra pre-cut purification around the budget.
+The general instrument can be described by Kraus maps $`K_x`$ after making hidden Kraus labels into explicit classical flags (a permissible strengthening for an upper bound). Their completeness relation is $`\sum_{x}K_{x}^\dagger K_x=I`$. Conditioned on a flag, all surviving coherent data factor through a space of dimension at most $`r`$. An isometry can represent later known controls, with fresh ancillary systems. That representation preserves the cut constraint; it does not give permission to carry an extra pre-cut purification around the budget.
 
 ### 4. Trace distance and repeated experiments
 
 Trace distance contracts under a common channel. The binary state discrimination theorem translates an optimized output trace distance into a one-pair decision advantage; a hybrid over independent pairs bounds the total output distance under a hard pair budget. The constructive tester, by contrast, creates a classical Bernoulli record each pair. Its variance and mean gap determine a repeated decision test. The two arguments meet at the sample-complexity scale without assuming that the single-pair tester is the unique optimum.
 
+### 5. From return probabilities to confidence
+
+Watrous Section 3.2, equation (3.150) and Theorem 3.24 explain the Bhattacharyya coefficient for classical outcomes and its relation to ordinary quantum fidelity. For a certain echo at width four in dimension four, the return probabilities are one and one quarter. Their coefficient is one half. Two independent trials square it to one quarter. Accepting only two returns has zero misses and false-alarm probability one sixteenth.
+
+For the [coherent-carry proof](../science/confidence.md), reverse the direction of the question. Which two classical weight distributions can prepare the two output states from a common list of pure states? Sections 1.1 and 2.1 supply the spectral decomposition and mixture language. [Matsumoto's reverse test](../references/RELATED_WORK.md#reverse-tests-and-adaptive-discrimination) supplies the construction. The auxiliary labels exist only in the proof. Ordinary quantum fidelity and this reverse-test affinity need not agree on noncommuting states.
+
 ## What is new work here?
 
-The book supplies the toolkit above. It does **not** supply the project's precise inverse-versus-independent oracle-pair model, a proof of the cut-constrained upper bound by expanding the fourth unitary moment of a general instrument, its cyclic compression construction, or the stated matching pair-complexity result under charged adaptive interpair carry. Read the project's [model](../science/model.md), [sequential frontier](../science/sequential-frontier.md), and [sample complexity](../science/sample-complexity.md) for the precise derived claims. [Parallel and full-memory benchmarks](../science/parallel-and-full-memory.md) and [robustness](../science/robustness.md) contain further project-specific analyses, with their own scopes and unresolved cases.
+The book supplies the background on states, channels, measurements and Haar averages. It does **not** supply the project's precise inverse-versus-independent oracle-pair model, a proof of the cut-constrained upper bound by expanding the fourth unitary moment of a general instrument, its cyclic compression construction, or the stated matching pair-complexity result under charged adaptive interpair carry. Read the project's [model](../science/model.md), [sequential frontier](../science/sequential-frontier.md), and [sample complexity](../science/sample-complexity.md) for the precise derived claims. [Parallel and full-memory benchmarks](../science/parallel-and-full-memory.md) and [robustness](../science/robustness.md) contain further project-specific analyses, with their own scopes and unresolved cases.
 
 ## Transfer to a distinct two-forward-call promise
 
