@@ -15,12 +15,17 @@ function argumentsFor(argv) {
   for (let i=0; i<argv.length; i++) {
     const key=argv[i];
     if (key==='--help') return {help:true};
-    if (!['--root','--repository','--revision','--output','--page','--contract','--python','--resume-from'].includes(key) || !argv[i+1])
+    if (key==='--source-only') {
+      if (args.sourceOnly) throw new Error('Duplicate option: '+key);
+      args.sourceOnly=true;
+      continue;
+    }
+    if (!['--root','--repository','--revision','--output','--page','--proof-page','--contract','--python','--resume-from'].includes(key) || !argv[i+1])
       throw new Error('Unknown option or missing value: '+key);
     const value=argv[++i];
     if (key==='--page') args.pages.push(value);
     else {
-      const name=key==='--resume-from'?'resumeFrom':key.slice(2);
+      const name=key==='--resume-from'?'resumeFrom':key==='--proof-page'?'proofPage':key.slice(2);
       if (Object.hasOwn(args,name) && name!=='python') throw new Error('Duplicate option: '+key);
       args[name]=value;
     }
@@ -30,6 +35,9 @@ function argumentsFor(argv) {
       args.repository.split('/').some(p=>['.','..'].includes(p))) throw new Error('Use exact owner/name');
   if (!/^[a-f0-9]{40}$/.test(args.revision)) throw new Error('Use a full lowercase commit SHA');
   if (new Set(args.pages).size!==args.pages.length || args.pages.some(p=>!safePath(p))) throw new Error('Use unique safe page paths');
+  if (args.sourceOnly && (args.resumeFrom || args.contract)) throw new Error('Source-only scans cannot resume captures or verify text contracts');
+  if (args.proofPage!==undefined && (args.sourceOnly || args.pages.length || !safePath(args.proofPage)))
+    throw new Error('Use --proof-page with a safe path and a complete hosted capture');
   return args;
 }
 function safePath(p) {
@@ -52,6 +60,35 @@ function pinnedPages(args) {
   }
   return {pages,tree:git(args.root,['rev-parse',commit+'^{tree}']).trim()};
 }
+
+// Use the source inventory's Markdown boundaries. No advice changes TeX,
+// expected MathML, text contracts or the collector's verdict.
+function pageAdvisories(page) {
+  const warnings=[],lines=page.source_text.split(/\r?\n/);
+  for (const {kind,tex,line_start,index} of page.expressions) {
+    const add=(code,message,line=line_start)=>warnings.push({code,path:page.path,line,expression:index,message});
+    const display=kind==='dollar-display' || kind==='math-fence';
+    for (const [offset,row] of tex.split('\n').entries()) {
+      const line=line_start+offset+(kind==='math-fence'?1:0);
+      let operator=false, lessThan=false;
+      // Consume escaped characters before interpreting % as a comment.
+      // Report each hazard once per expression line, even when both occur.
+      for (const [token] of row.matchAll(/\\(?:[A-Za-z]+|.)|%|<(?=[A-Za-z])/g)) {
+        if (token==='%') break;
+        if (token==='\\operatorname') operator=true;
+        if (token==='<' && display) lessThan=true;
+      }
+      if (operator) add('github_operatorname',String.raw`GitHub may reject valid TeX \operatorname. For a simple label, try \mathrm{Tr} in place of \operatorname{Tr} only if meaning and spacing are preserved. Check the hosted result at both widths.`,line);
+      if (lessThan) add('raw_display_less_than',String.raw`GitHub may read < followed by a letter as markup in displayed math. For a strict inequality such as i<j, try i\lt j and check the hosted result at both widths.`,line);
+    }
+    if (kind!=='dollar-inline' && kind!=='github-inline') continue;
+    if (tex.includes('<')) add('raw_inline_less_than', 'Inspect raw < in inline mathematics on GitHub; use an appropriate TeX relation if the host truncates it.');
+    if (/_[A-Za-z0-9]+_/.test(tex)) add('repeated_unbraced_subscript', 'Inspect a possible repeated unbraced subscript; braces may be needed to express the intended indices.');
+    if (/^\s*\|/.test(lines[line_start-1]) && /(?<!\\)\|/.test(tex)) add('table_math_pipe', 'Inspect an unescaped pipe inside table mathematics; Markdown may split the expression into cells.');
+  }
+  return warnings;
+}
+
 function mathCompiler() {
   const {mathjax}=require('mathjax-full/js/mathjax.js');
   const {TeX}=require('mathjax-full/js/input/tex.js');
@@ -233,8 +270,8 @@ async function waitForHostedMath(article, expectedCount, options={}) {
 
 function classifyFailure(error) {
   const message=String(error);
-  if (/ERR_BLOCKED_BY_ADMINISTRATOR|blocked by.*policy|URLBlocklist|policy denied/i.test(message)) return 'policy_denied';
-  if (/HTTP (401|403)|redirected away|sign.in|authentication/i.test(message)) return 'access_required';
+  if (/ERR_BLOCKED_BY_ADMINISTRATOR|blocked by.*policy|URLBlocklist|policy[ _]denied|HTTP 451/i.test(message)) return 'policy_denied';
+  if (/HTTP (401|403)|redirected away|sign.in|authentication|access_required/i.test(message)) return 'access_required';
   if (/Cannot find module|Executable doesn't exist|browser executable/i.test(message)) return 'capability_unavailable';
   if (/HTTP (429|5[0-9]{2})|ERR_NAME_NOT_RESOLVED|ENOTFOUND|ERR_CONNECTION|ERR_EMPTY_RESPONSE|ERR_INTERNET_DISCONNECTED|ECONNRESET|Timeout|timed out/i.test(message)) return 'transport_failure';
   return 'verification_failure';
@@ -440,20 +477,24 @@ async function captureHostedPage(context, source, expected, prefix, output, opti
   try {
     const navigate=async()=>{
       const response=await page.goto(source.url,{waitUntil:'domcontentloaded',timeout:60000});
-      if(page.url()!==source.url) throw new Error('Browser redirected away from exact pinned source URL');
+      if(page.url()!==source.url || (response && (response.url()!==source.url || response.request().redirectedFrom()!==null)))
+        throw new Error('Browser redirected away from exact pinned source URL');
       return response;
     };
     let response=await navigate();
     const status=response?.status();
     // Retry only a response from the exact pinned navigation, with no redirect.
     if([502,503,504].includes(status)) {
-      if(response.url()!==source.url || response.request().redirectedFrom()!==null)
-        throw new Error('Browser redirected away from exact pinned source URL');
       options.onNavigationRetry?.({http_status:status,observed_at:new Date().toISOString()});
       await page.waitForTimeout(1000);
       response=await navigate();
     }
-    if(response?.status()!==200) throw new Error('HTTP '+response?.status());
+    if(response?.status()!==200) {
+      const error=new Error('HTTP '+response?.status());
+      // Only a real second gateway response at this exact URL permits a CI resume.
+      if([502,503,504].includes(response?.status())) error.gatewayStatus=response.status();
+      throw error;
+    }
     const article=page.locator('article.markdown-body').first();
     await article.waitFor({state:'visible',timeout:30000});
     await page.evaluate(async()=>{
@@ -479,16 +520,48 @@ async function defaultRuntime() {
   const compile=mathCompiler(),browser=await chromium.launch({headless:true});
   runtime.browser=browser.version();return {browser,compile,runtime};
 }
+// Summarize the actual full-run receipts. A diagnostic never stands in for
+// a missing viewport, complete comparison or visual review.
+function representativeDiagnostics(priority, inventory, session) {
+  return priority.map(index=>{
+    const source=inventory.pages[index];
+    const viewports=VIEWPORTS.map(viewport=>{
+      const key=pageKey(source.path,viewport);
+      const done=session?.completed.find(d=>d.key===key);
+      if(done) return {...viewport,status:'pass',receipt:done.receipt,reused:!!done.reused_from};
+      const failure=session?.failures.find(f=>f.path===source.path && f.viewport?.width===viewport.width);
+      return failure?{...viewport,status:'fail',failure}:{...viewport,status:'missing'};
+    });
+    return {path:source.path,url:source.url,source_sha256:source.source_sha256,viewports,
+      status:viewports.every(v=>v.status==='pass')?'pass':'fail',diagnostic_only:true,release_evidence:false};
+  });
+}
 async function run(args, adapters={}) {
   const output=path.resolve(args.output);
   if(fs.existsSync(output) && (fs.lstatSync(output).isSymbolicLink() || fs.readdirSync(output).length))
     throw new Error('Use an empty output directory; preserve earlier failed evidence');
   fs.mkdirSync(output,{recursive:true});
   const pinned=pinnedPages(args),helper=path.join(__dirname,'check_rendered_math.py');
+  const representatives=args.proofPage===undefined?[]:[...new Set(['README.md',args.proofPage])];
+  if(representatives.length && (args.pages.length || args.diagnosticOnly || args.sourceOnly ||
+      representatives.some(page=>!pinned.pages.includes(page))))
+    throw new Error('README.md and the representative proof must belong to the full pinned Markdown inventory');
   cp.execFileSync(args.python,[helper,'inventory','--root',args.root,'--repository',args.repository,
     '--revision',args.revision,...pinned.pages.flatMap(p=>['--page',p]),'--output',path.join(output,'math-source.json')],{stdio:'pipe'});
   const inventory=JSON.parse(fs.readFileSync(path.join(output,'math-source.json'),'utf8'));
+  const priority=representatives.map(page=>inventory.pages.findIndex(p=>p.path===page));
+  const remaining=inventory.pages.map((_,i)=>i).filter(i=>!priority.includes(i));
   const at=new Date().toISOString(),failures=[],artifacts=[artifact(output,'math-source.json','source_inventory')],viewports=[];
+  const advisories=inventory.pages.flatMap(pageAdvisories);
+  for (const warning of advisories) console.warn(JSON.stringify(warning));
+  if (args.sourceOnly) {
+    const report=path.join(output,'source-advisories.json');
+    writeJSON(report,{schema_version:1,kind:'math_source_advisories',repository:inventory.repository,
+      revision:inventory.revision,tree:pinned.tree,required_pages:pinned.pages,artifacts,advisories,
+      diagnostic_only:true,release_ready:false,release_evidence:false});
+    console.log(JSON.stringify({report,pages:inventory.pages.length,advisories:advisories.length,release_ready:false}));
+    return 0;
+  }
   const contractBytes=args.contract?fs.readFileSync(path.resolve(args.contract)):Buffer.from('null');
   const contract=args.contract?JSON.parse(contractBytes.toString('utf8')):null;
   if(args.contract && (!contract || !Array.isArray(contract.expressions) || contract.schema_version!==1)) throw new Error('Invalid text contract');
@@ -514,17 +587,22 @@ async function run(args, adapters={}) {
     artifacts.push(artifact(output,'expected-mathml.json','expected_mathml'));
     session=newSession(sessionBinding(inventory,pinned.tree,fs.readFileSync(path.join(output,'expected-mathml.json')),
       contractBytes,runtime,helper,args.diagnosticOnly===true,fs.readFileSync(path.join(output,'math-source.json'))),at);
+    if(priority.length) session.binding.representative_pages=representatives;
     if(args.resumeFrom) {
       resume=loadResume(args.resumeFrom,session.binding,inventory);
       session.previous_attempt=resume.previous_attempt;
     }
     saveSession(output,session);
-    for(const viewport of VIEWPORTS) {
+    // Visit both widths of the representatives before the remaining pages.
+    // Receipts and aggregate comparisons retain the original inventory order.
+    const captures=new Map();
+    for(const indices of [priority,remaining]) for(const viewport of VIEWPORTS) {
+      if(!indices.length || fatal) break;
       const context=await browser.newContext({viewport,deviceScaleFactor:1,colorScheme:'light'});
-      const capture={schema_version:1,repository:args.repository,revision:args.revision,renderer_profile:'github',
-        captured_at:at,capture_method:'playwright-github',pages:[]};
+      if(!captures.has(viewport)) captures.set(viewport,[]);
+      const pages=captures.get(viewport);
       try {
-        for(let index=0;index<inventory.pages.length;index++) {
+        for(const index of indices) {
           const source=inventory.pages[index],prefix=String(index+1).padStart(4,'0')+'-'+viewport.width;
           const key=pageKey(source.path,viewport),prior=resume.reusable.get(key);
           let item;
@@ -562,16 +640,21 @@ async function run(args, adapters={}) {
               const category=classifyFailure(error),observed_at=new Date().toISOString();
               item={path:source.path,url:source.url,revision:args.revision,source_sha256:source.source_sha256,
                 errors:[String(error)],math:[],observed_at};
-              session.failures.push({category,path:source.path,viewport,observed_at,reason:String(error)});
+              session.failures.push({category,path:source.path,viewport,observed_at,reason:String(error),
+                gateway_status:error.gatewayStatus});
               session.updated_at=observed_at;saveSession(output,session);
               failures.push(source.path+' at '+viewport.width+': '+category+': '+String(error));
-              fatal=['policy_denied','access_required','transport_failure'].includes(category);
+              fatal=['policy_denied','access_required','transport_failure','capability_unavailable'].includes(category);
             }
           }
-          capture.pages.push(item);
+          pages[index]=item;
           if(fatal) break;
         }
       } finally {await context.close();}
+    }
+    for(const [viewport,pages] of captures) {
+      const capture={schema_version:1,repository:args.repository,revision:args.revision,renderer_profile:'github',
+        capture_method:'playwright-github',pages:pages.filter(Boolean)};
       const observed=capture.pages.map(p=>p.observed_at).filter(Boolean).sort((a,b)=>Date.parse(a)-Date.parse(b));
       capture.captured_at=observed[0] || at;
       const captureFile='math-capture-'+viewport.width+'.json',resultFile='math-result-'+viewport.width+'.json';
@@ -581,7 +664,6 @@ async function run(args, adapters={}) {
       failures.push(...result.failures.map(f=>viewport.width+': '+f));
       const matches=capture.pages.reduce((n,p)=>n+p.math.filter(m=>m.structural_match && !m.errors.length).length,0);
       viewports.push({...viewport,status:result.status,structural_matches:matches,capture_path:captureFile,result_path:resultFile,boundaries:result.boundaries});
-      if(fatal) break;
     }
   } catch(error) {
     const category=classifyFailure(error);failures.push(category+': '+String(error));
@@ -592,21 +674,24 @@ async function run(args, adapters={}) {
   } finally {if(browser) await browser.close();}
   if(session) artifacts.push(artifact(output,'capture-state.json','capture_session'));
   const observations=pageProvenance.map(p=>p.observed_at).sort((a,b)=>Date.parse(a)-Date.parse(b));
-  const report={...boundReport(inventory,pinned.tree,viewports,artifacts,failures,observations[0] || at),runtime,
+  const report={...boundReport(inventory,pinned.tree,viewports,artifacts,failures,observations[0] || at),runtime,advisories,
     report_assembled_at:new Date().toISOString(),page_provenance:pageProvenance,
     navigation_retries:session?.navigation_retries ?? [],diagnostic_only:args.diagnosticOnly===true};
   if(session?.previous_attempt) report.previous_attempt=session.previous_attempt;
+  if(priority.length) report.representative_diagnostics=representativeDiagnostics(priority,inventory,session);
+  report.retryable_gateway=fatal && !args.resumeFrom && session?.failures.length===1 &&
+    session.failures[0].category==='transport_failure' && [502,503,504].includes(session.failures[0].gateway_status);
   writeJSON(path.join(output,'hosted-report.json'),report);
   console.log(JSON.stringify({status:report.status,report:path.join(output,'hosted-report.json'),sha256:sha256(fs.readFileSync(path.join(output,'hosted-report.json'))),pages:report.required_pages.length,failures:report.failures.length,reused_pages:pageProvenance.filter(p=>p.reused).length}));
   return report.status==='pass'?0:1;
 }
-module.exports={argumentsFor,safePath,pinnedPages,mathCompiler,inspectArticle,hostedMathReadiness,waitForHostedMath,classifyFailure,artifact,boundReport,VIEWPORTS,run,
+module.exports={argumentsFor,safePath,pinnedPages,pageAdvisories,mathCompiler,inspectArticle,hostedMathReadiness,waitForHostedMath,classifyFailure,artifact,boundReport,VIEWPORTS,run,
   safeEvidenceFile,readBoundArtifact,observationTime,pageKey,capturePassed,sessionBinding,newSession,saveSession,loadResume,
   runTextCheck,savePageReceipt,captureHostedPage,RESUME_MAX_AGE_MS,RENDER_TIMEOUT_MS};
 if(require.main===module) {
   (async()=>{
     const args=argumentsFor(process.argv.slice(2));
-    if(args.help) {console.log('capture_hosted_math.cjs --root REPO --repository owner/name --revision FULLSHA --output EMPTY_DIR [--page PATH ...] [--contract JSON] [--python python3] [--resume-from PRIOR_EVIDENCE_DIR]');return;}
+    if(args.help) {console.log('capture_hosted_math.cjs --root REPO --repository owner/name --revision FULLSHA --output EMPTY_DIR [--page PATH ... | --proof-page PATH] [--python python3] [--source-only | [--contract JSON] [--resume-from PRIOR_EVIDENCE_DIR]]');return;}
     process.exitCode=await run(args);
   })().catch(error=>{console.error(String(error));process.exitCode=2;});
 }
