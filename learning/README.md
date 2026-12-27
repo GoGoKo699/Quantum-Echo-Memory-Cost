@@ -18,11 +18,11 @@ The textbook is the conceptual and mathematical foundation, not the source of th
 ## The research story
 
 - [Model](../science/model.md): distinguish a hidden inverse pair from an independent pair, and define the memory cut precisely.
-- [Sequential frontier](../science/sequential-frontier.md): construct a feasible tester and prove a matching asymptotic obstruction for arbitrary instruments.
+- [Sequential frontier](../science/sequential-frontier.md): derive two feasible protocols, then use the [exact converse](../science/exact-converse.md) to decide which one wins at each width.
 - [Sample complexity](../science/sample-complexity.md): translate distinguishability into a charged number of pairs; account for adaptations across independent pairs.
 - [Parallel and full-memory benchmarks](../science/parallel-and-full-memory.md): separate simultaneous access, cut-limited sequential access, and unrestricted coherent storage.
 - [Rare inverse events](../science/robustness.md) and [coherent carry](../science/confidence.md) explain when background returns dominate and how to follow the state across trials.
 - [Resources](../science/resources.md): understand what physical operations and oracle access actually cost.
 - [Forward-only spectral recurrence](../science/recurrence-sister.md): apply the same coherent cut and block instruments to balanced second versus fourth roots of a single fixed hidden unitary; distinguish the new threshold proof from the original echo law.
 
-The 30 milestones are project-defined, not a syllabus attributed to Watrous. They culminate in auditing exactly what the project proves, where the finite-size gap remains, and what its assumptions rule out.
+The 30 milestones are project-defined, not a syllabus attributed to Watrous. They culminate in auditing exactly what the project proves, which larger memory widths remain open, and what its assumptions rule out.

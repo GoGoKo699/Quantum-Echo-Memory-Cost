@@ -1,6 +1,6 @@
 # Gate-model implementation and resource accounting
 
-Here is an explicit tester and a realizable source ensemble for $`d=2^n`$, $`r=2^k`$, $`0\le k\le n`$. This implements the constructive lower bound in the specified two-slot model; it does not require an optimal sequential tester at finite dimension. Oracle access is a physical interface carrying out the two promised actions. The tester does not receive their gate descriptions or the randomness used to prepare them.
+Here is an explicit tester and a realizable source ensemble for $`d=2^n`$, $`r=2^k`$, $`0\le k\le n`$. The block circuit attains the [one-pair optimum](exact-converse.md) except at $`n=1,k=0`$. There the [Bell test](sequential-frontier.md#a-finite-dimensional-counterexample) uses one fresh idler qubit on each side of the cut and carries just two classical bits between calls. Each Bell preparation or readout uses one Hadamard and one controlled NOT in the appropriate order. Oracle access is a physical interface carrying out the two promised actions. The tester does not receive their gate descriptions or the randomness used to prepare them.
 
 ## Circuit for one pair
 

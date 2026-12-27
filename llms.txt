@@ -1,11 +1,12 @@
 # Quantum Echo Memory Cost
 
-> Sharp asymptotic coherent-memory frontier for distinguishing two fresh hidden unitary calls related by inversion from independent random calls.
+> Exact one-pair distinguishability between an inverse pair of hidden unitary gates and two independent gates, with bounded coherent memory.
 
-For d >= 2 and 1 <= r <= d, ordinary sequential channel access, hidden Haar or exact 2-design draws, arbitrary fresh ancillas and classical flags, with all accessible quantum systems at the cut charged jointly, gives (dr-1)/(d(d+1)) <= D_r(d) <= min(1,(dr+1)/(d^2-1)). Independent fresh pairs have fixed-error hard sample complexity Theta(d/r), even with interpair coherent carry charged at the next cut. The result is constructive and asymptotically sharp, but not an exact finite-dimensional characterization.
+For d >= 2 and 1 <= r <= d, the optimal sequential total variation is (dr-1)/(d(d+1)) except at d=2,r=1, where Bell flags give 1/4. The model allows ordinary calls, fresh Haar or exact 2-design draws, arbitrary fresh ancillas and free classical records. All retained quantum systems count jointly toward dimension r. Independent fresh pairs have fixed-error hard sample complexity Theta(d/r), even with interpair coherence charged at the next cut. The exact one-pair optimum between d and d² levels remains open.
 
 - [Model](science/model.md)
-- [Sequential theorem and proof](science/sequential-frontier.md)
+- [Protocols and branch reduction](science/sequential-frontier.md)
+- [Exact converse](science/exact-converse.md)
 - [Repeated-pair theorem](science/sample-complexity.md)
 - [Parallel and unrestricted benchmarks](science/parallel-and-full-memory.md)
 - [Rare inverse events and high confidence](science/robustness.md) gives the return-bit distributions and the optimal hard budget Theta(1 + ln(1/delta)/(-ln G)) at every width and contrast, where G is their Bhattacharyya coefficient. For r <= d and error 1/3 this is Theta(d/(lambda r)+d/(lambda^2 r^2)).

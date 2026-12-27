@@ -4,20 +4,23 @@
 
 Consider a fresh pair of ordinary $d$-dimensional unitary calls. Under the echo hypothesis, the boxes implement $(U,U^\dagger)$; under the independent hypothesis, they implement $(U,V)$. Each marginal is Haar-random (an exact unitary 2-design also suffices), and the gate labels are hidden. Unlimited classical records and arbitrary fresh local ancillas are allowed, but every accessible coherent system surviving the gap is charged to a joint dimension $r$.
 
-## Main result
+## Exact result for one pair
 
-For integers $d\ge2$ and $1\le r\le d$, the optimal one-pair total variation $D_r(d)$ obeys
-
-```math
-\frac{dr-1}{d(d+1)}\le D_r(d)\le
-\min\left\{1,\frac{dr+1}{d^2-1}\right\}.
-```
-
-In particular the leading coefficient is sharp, uniformly over this memory range:
+For integers $`d\ge2`$ and $`1\le r\le d`$, the largest possible difference in acceptance probabilities between the two hypotheses is
 
 ```math
-D_r(d)=\frac rd\left(1+O(d^{-1})\right).
+D_r(d)=
+\begin{cases}
+1/4 & (d,r)=(2,1),\\
+(dr-1)/[d(d+1)] & \text{otherwise}.
+\end{cases}
 ```
+
+Measuring a subspace label, retaining the corresponding component and testing for a return attains the second line. The only exception occurs for a qubit gate with purely classical storage. Measuring a Bell pair at each call and comparing the two labels raises the gap from $`1/6`$ to $`1/4`$.
+
+For example, for a two-qubit gate and one qubit of memory, measuring just the first qubit between calls gives [exactly 67.5% success](learning/WORKED_EXAMPLE.md) with equal priors. Even arbitrary entangled probes and unlimited classical records cannot do better.
+
+## Repeated trials
 
 With independent hidden draws for every pair, the optimal hard pair budget for false-alarm and missed-detection probabilities each at most one third is
 
@@ -32,8 +35,8 @@ For $d=2^n$ and $r=2^k$, the experiment requires order $2^{n-k}$ pairs. Prepare 
 | Access model | One-pair optimal total variation |
 |---|---|
 | Strictly parallel, with arbitrary joint input and readout | $2(d^2-1)/d^4$ (exact) |
-| Sequential, classical record only | Order $1/d$ |
-| Sequential, retained dimension $r$ up to $d$ | Order $r/d$, with leading coefficient one |
+| Sequential, classical record only | $`1/4`$ for qubits, $`(d-1)/[d(d+1)]`$ for $`d\ge3`$ |
+| Sequential, $`2\le r\le d`$ | $`(dr-1)/[d(d+1)]`$ |
 | Sequential, retained dimension at least $d^2$ | $1-1/d^2$ (exact) |
 
 For widths from $d$ to $d^2$, the optimal one-pair gap $1-D_r(d)$ has order $1/r$.
@@ -60,14 +63,15 @@ The [converse](science/confidence.md) tracks the information in the entire retai
 ## Scientific account
 
 - [Model and resource charge](science/model.md)
-- [Arbitrary-instrument converse and attaining compression protocol](science/sequential-frontier.md)
+- [Projection and Bell protocols and the general fourth moment](science/sequential-frontier.md)
+- [Proof of optimality for arbitrary instruments](science/exact-converse.md)
 - [Optimal repeated-pair sample complexity](science/sample-complexity.md)
 - [Parallel benchmark and full-memory endpoint](science/parallel-and-full-memory.md)
 - [Robustness and imperfect inverse correlations](science/robustness.md)
 - [Circuit resources and oracle accounting](science/resources.md)
 - [Related work and attribution](references/RELATED_WORK.md)
 
-**Open questions.** Determine the exact finite-dimensional sequential frontier, including the role of classical Bell flags, and the optimal finite-sample error tradeoff. The leading-order result is not a claim of exact finite-dimensional optimality. The model does not cover arbitrary fixed unknown unitaries reused across pairs.
+**Open questions.** Determine the optimum for intermediate widths $`d\lt r\lt d^2`$ and the exact tradeoff between the two errors for a finite number of fresh pairs.
 
 ## Sister result: fixed spectral recurrence
 
