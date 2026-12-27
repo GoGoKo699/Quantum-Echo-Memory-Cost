@@ -6,6 +6,8 @@ A return can signal a genuine echo or arise by chance under independent draws. C
 
 Use the [sequential model](model.md) with integer dimension $`d\ge2`$ and integer gap memory $`r\ge1`$. Under the null every pair contains independent draws. Under the alternative each pair is an inverse pair with probability $`0\lt\lambda\le1`$ and an independent pair otherwise. Pair types are hidden. Draws and types are independent across trials. Between pairs arbitrary quantum processing and storage are allowed. Every accessible quantum system crossing each first-to-second gap counts jointly toward $`r`$, including anything carried from earlier pairs. Classical flags are free.
 
+For one pair the optimal total variation is exactly $`\lambda D_r(d)`$. The alternative subtracts the same independent output and rescales the difference by $`\lambda`$ for every tester. The [one-pair optimum](exact-converse.md) therefore transfers directly at $`r\le d`$. The repeated protocol below can still use the projection test at $`d=2,r=1`$, because its smaller gap affects only constants in the trial count.
+
 Let $`N_\delta`$ be the minimum hard pair budget for which **each** error is at most $`0\lt\delta\le1/3`$. There are two ordinary calls per pair. Define
 
 ```math

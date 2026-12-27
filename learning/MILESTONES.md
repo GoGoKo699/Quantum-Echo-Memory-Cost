@@ -50,7 +50,7 @@ These are 30 project-defined milestones. The first 12 build standard mathematica
 - **Question:** How much can any measurement distinguish two states?
 - **Understanding target:** Recover the half-trace-norm expression for optimal total variation and the equal-prior optimal success rule.
 - **Dependencies:** M02, M07.
-- **Role and source pointers:** Defines the one-pair distinguishability that the theorem brackets. Watrous §3.1.1; [sequential frontier](../science/sequential-frontier.md).
+- **Role and source pointers:** Defines the one-pair distinguishability that the theorem determines. Watrous §3.1.1; [sequential frontier](../science/sequential-frontier.md).
 
 ### M09 — Auxiliary-system channel discrimination
 - **Question:** Why may an entangled reference improve a channel-discrimination task?
@@ -110,9 +110,9 @@ These are 30 project-defined milestones. The first 12 build standard mathematica
 
 ### M18 — Convert the gap into a lower bound
 - **Question:** What can one actually conclude from one binary event?
-- **Understanding target:** Compute the total variation of two Bernoulli laws, derive the constructive lower bound, and separate it from the unknown exact finite-size optimum.
+- **Understanding target:** Compute the variation of two Bernoulli laws. Compare the projected echo with fresh Bell probes and a classical record in dimension two.
 - **Dependencies:** M08, M16, M17.
-- **Role and source pointers:** Establish achievability, not optimality, of the simple tester. [Sequential frontier](../science/sequential-frontier.md).
+- **Role and source pointers:** Identify the exception that every general converse must accommodate. [Sequential frontier](../science/sequential-frontier.md).
 
 ### M19 — Specialize to qubits
 - **Question:** How can the compression be done with ordinary computational-basis measurements?
@@ -138,17 +138,17 @@ These are 30 project-defined milestones. The first 12 build standard mathematica
 - **Dependencies:** M02, M08, M21.
 - **Role and source pointers:** Isolate the one coherent contraction that needs to be bounded. [Sequential frontier](../science/sequential-frontier.md).
 
-### M23 — Make the coherent dimension appear
-- **Question:** Why does the obstruction grow with the dimension of memory and not the number of classical flags?
-- **Understanding target:** Apply Cauchy–Schwarz over a basis of the branch's at-most-r-dimensional coherent register and then use the instrument's completeness and input normalization.
+### M23 — Bound the return and its subtraction together
+- **Question:** Why must a branch with a large coherent return also have a large subtraction along the same direction?
+- **Understanding target:** Flatten its normalized amplitudes across the memory cut. Apply trace-norm duality to the contraction and the trace/rank inequality to its leading submatrix. Use the effect column estimate to pay for interference.
 - **Dependencies:** M14, M20–M22.
-- **Role and source pointers:** Obtain the factor of retained dimension in the upper bound uniformly over arbitrary allowed testers. [Sequential frontier](../science/sequential-frontier.md).
+- **Role and source pointers:** Prove projection optimality for quantum storage in dimension three and higher. [Exact converse](../science/exact-converse.md#quantum-storage-in-dimension-at-least-three).
 
-### M24 — Read the finite-size and asymptotic frontier
-- **Question:** How do the two bounds imply a uniform asymptotic relation?
-- **Understanding target:** Compare the exact lower and upper expressions for all integer retained dimensions between one and the probe dimension, and recognize the finite-size interval as unresolved except where separately shown.
+### M24 — Resolve the exceptions and recover the asymptotic law
+- **Question:** When does storing a classical Bell label beat a projected echo?
+- **Understanding target:** Purify sign choices on the second side to diagonalize the classical branch. Verify the diagonal allowance for dimensions at least three and evaluate both qubit widths. Divide the resulting optimum by the memory-to-probe dimension ratio.
 - **Dependencies:** M18, M23.
-- **Role and source pointers:** Establish the main one-pair theorem while preserving its finite-size caveat. [Sequential frontier](../science/sequential-frontier.md).
+- **Role and source pointers:** Complete the one-pair theorem for every retained dimension through probe width. [Classical storage](../science/exact-converse.md#when-only-a-classical-flag-survives) and [the qubit with memory](../science/exact-converse.md#a-qubit-with-one-qubit-of-memory).
 
 ### M25 — Prove an adaptive repeated-pair obstruction
 - **Question:** Could a tester that stores quantum information between pairs evade the one-pair obstruction?

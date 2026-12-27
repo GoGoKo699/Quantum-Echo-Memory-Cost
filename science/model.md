@@ -59,11 +59,14 @@ Our goal with repeated pairs is a decision whose false-alarm and missed-detectio
 For $`1\le r\le d`$,
 
 ```math
-\frac{dr-1}{d(d+1)}\le D_r(d)\le
-\min\left\{1,\frac{dr+1}{d^2-1}\right\}.
+D_r(d)=
+\begin{cases}
+1/4 & (d,r)=(2,1),\\
+(dr-1)/[d(d+1)] & \text{otherwise}.
+\end{cases}
 ```
 
-The leading behavior is $`D_r(d)=(r/d)(1+O(1/d))`$ uniformly in this range. The converse includes arbitrary within-call ancillas and a fully adaptive classical record. The lower bound is realized by an explicit rank-$`r`$ compression instrument, for every integer $`r`$ including values not dividing $`d`$. See the [proof and protocol](sequential-frontier.md).
+The converse includes arbitrary within-call ancillas and a fully adaptive classical record. A rank-$`r`$ projection attains the optimum except at $`d=2,r=1`$, where Bell measurements and a classical record are optimal. See the [circuits and fourth moment](sequential-frontier.md) and the [sharp upper bound](exact-converse.md).
 
 ### Repeated independent pairs
 
@@ -76,7 +79,5 @@ The [diluted experiment](robustness.md) allows the alternative to mix independen
 In the strictly parallel, nonadaptive two-call experiment (preparing both inputs jointly before either output), the exact optimal total variation is $`2(d^2-1)/d^4`$. Arbitrary parallel entanglement does not provide the same capability as a causal link. Retaining both the full $`d`$-level probe and a $`d`$-level idler across the sequential cut gives the unrestricted optimum $`1-1/d^2`$, as shown in [parallel and full memory](parallel-and-full-memory.md).
 
 These are statements about the stated pair ensembles and access, not general tests for every possible memory process. In particular, the marginal channels are depolarizing only after averaging the hidden random gate. Conditional on a draw, each is unitary. Showing the predicted coherent-memory resource law does not establish a memory witness for arbitrary open-system dynamics, an inversion algorithm for an unknown gate, or an unconditional complexity advantage for simulations supplied with classical gate descriptions.
-
-The lower and upper bounds of the sequential frontier need not coincide at finite dimension. A [qubit counterexample](sequential-frontier.md#a-finite-dimensional-counterexample) rules out treating the rank-one version of the compression protocol as an exact finite-dimensional optimizer.
 
 See [robustness](robustness.md) for changes of the exact inverse promise and the distinct scope of noisy-correlation results, and [resources](resources.md) for implementation and accounting.

@@ -2,7 +2,7 @@
 
 [Model](model.md) · [Sequential frontier](sequential-frontier.md) · [Robustness](robustness.md)
 
-The [one-pair theorem](sequential-frontier.md) gives a total-variation width law. It is not sufficient simply to square its inverse: the attaining measurement has a small return probability under the null, so the variance is correspondingly small. Here we show that the optimal number of pairs is
+The [one-pair theorem](sequential-frontier.md) gives the maximum probability gap. The projection test also has a small return probability under the null, which reduces the number of samples needed. Here we show that the optimal number of pairs is
 
 ```math
 N_r^*(d)=\Theta(d/r),\qquad d\ge2,\quad 1\le r\le d.
@@ -16,16 +16,16 @@ Call a pair *fresh* if its hidden unitary draws are distributed according to one
 
 The hybrids of indices $`j-1`$ and $`j`$ have the same law on the prefix, including the tester's classical flags and any accessible quantum state carried forward. At pair $`j`$, that common prefix is simply a prior-independent, possibly mixed input resource (including its quantum registers and classical flags). All the accessible quantum information that passes from the first call of that pair to its second call is still charged. Conditional on the prefix's classical record, the [arbitrary-instrument one-pair bound](sequential-frontier.md#converse-arbitrary-causal-instruments) bounds the trace distance on the *entire available output* of the changed pair; it does not require the tester to measure that output.
 
-Because the distributions of all remaining pair draws are fresh and identical in the two hybrids, the strategy's continuation through those draws is a common CPTP processing of that output state and its classical flags. Trace distance cannot increase. Averaging the bound over the classical prefix, each adjacent hybrid has final distinguishability at most
+Because the distributions of all remaining pair draws are fresh and identical in the two hybrids, the strategy's continuation through those draws is a common CPTP processing of that output state and its classical flags. Trace distance cannot increase. Averaging over the classical prefix gives at most $`D_r(d)`$ per adjacent hybrid. By the triangle inequality,
 
 ```math
-B_r(d)=\min\{1,(dr+1)/(d^2-1)\}.
+D(P_1^{(N)},P_0^{(N)})\le\min\{1,ND_r(d)\}.
 ```
 
-The triangle inequality now gives the final total variation bound $`D(P_1^{(N)},P_0^{(N)})\le\min\{1,NB_r(d)\}`$. If the two decision errors are each at most $`1/3`$, the probability of a decision of $`H_1`$ is at least $`2/3`$ under $`H_1`$ and at most $`1/3`$ under $`H_0`$. The difference requires total variation at least $`1/3`$. As $`B_r(d)\le2r/d`$ for the entire stated integer range, a hard budget must satisfy
+If both errors are at most $`1/3`$, the probability of deciding $`H_1`$ differs by at least $`1/3`$ between hypotheses. Since $`D_r(d)\le r/d`$ throughout this range, including the Bell exception,
 
 ```math
-N\ge\frac{d}{6r}.
+N\ge\frac{1}{3D_r(d)}\ge\frac{d}{3r}.
 ```
 
 A tester may discard data, stop, or process prior pairs coherently before the next. Neither operation bypasses the within-pair memory charge. If a strategy stops early, an equivalent padded experiment makes dummy calls for the remaining budget while preserving its decision classically. This argument does not assume a full quantum-memory reset at pair boundaries, nor does it apply to a model in which the same unknown random unitary can be queried again across pairs.

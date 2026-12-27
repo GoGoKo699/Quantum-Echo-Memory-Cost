@@ -92,12 +92,10 @@ Guessing inverse on a return and independent otherwise attains equal-prior avera
 \frac{p_1+(1-p_0)}2=\frac{27}{40}=0.675.
 ```
 
-This is an achieved value, not the exact optimal value over all allowed testers. Indeed the [one-pair theorem](../science/sequential-frontier.md) supplies
+This is the exact optimum at the stated width. The [branch bound](../science/exact-converse.md) uses $`a=3/4`$ and $`e=1/8`$. Multiplying the maximum branch score by the weight from all flags gives
 
 ```math
-\frac{dr-1}{d(d+1)}=\frac7{20}
-\;\le D_{\mathrm{opt}}\le\;
-\frac{dr+1}{d^2-1}=\frac35.
+D_2(4)=\frac8{15}\cdot\frac34\cdot\frac78=\frac7{20}.
 ```
 
 Also, the single-pair decision has type-I error $`p_0=0.25`$ and type-II error $`1-p_1=0.40`$: average success alone does not ensure both errors are at most one third.
@@ -111,13 +109,13 @@ Both conditional errors are bounded using Chebyshev's inequality with threshold 
 ```math
 \Pr_{H_0}(\bar Y\ge0.425)
 \le\frac{0.25\cdot0.75}{100(0.175)^2}
-<0.062,
+\lt 0.062,
 ```
 
 ```math
-\Pr_{H_1}(\bar Y<0.425)
+\Pr_{H_1}(\bar Y\lt 0.425)
 \le\frac{0.60\cdot0.40}{100(0.175)^2}
-<0.079.
+\lt 0.079.
 ```
 
 Both error guarantees are below one third. This is an illustrative sufficient budget of 200 ordinary oracle calls with one coherent qubit retained at each gap, not the minimum number of calls. The general [sample-complexity theorem](../science/sample-complexity.md) exploits the small variance of the return event to establish the scaling in probe and memory dimensions.
@@ -126,8 +124,8 @@ Both error guarantees are below one third. This is an illustrative sufficient bu
 
 With the full two-qubit probe retained (memory dimension 4), one may omit compression and achieve exact inverse return probability one, independent return probability one quarter, and gap three quarters. Retaining a full maximally entangled probe plus reference requires coherent dimension 16; the entangled echo test achieves gap $`1-1/16=15/16`$. Strictly parallel access is different: the output of the first box cannot become a second-box input, and the project's optimized strictly parallel gap is $`2(4^2-1)/4^4=15/128`$.
 
-These are distinct access models; do not compare a particular achievable sequential tester against the parallel optimum as if both were optimized over identical sets. See [parallel and full-memory benchmarks](../science/parallel-and-full-memory.md) and [resource accounting](../science/resources.md).
+Each optimum depends on its own timing and memory budget. See [parallel and full-memory benchmarks](../science/parallel-and-full-memory.md) and [resource accounting](../science/resources.md).
 
 ## 7. Check what the example does and does not establish
 
-It demonstrates an exact lower-bound construction, the physical meaning of one qubit of memory, and a fully quantified repeated test. A single four-dimensional calculation cannot establish a universal upper bound, an asymptotic sample lower bound, or a theorem about arbitrary noise. Those require the separate general proofs and scope in [the scientific account](../science/sequential-frontier.md).
+It demonstrates an optimal one-pair construction, the physical meaning of one qubit of memory, and a fully quantified repeated test. A single four-dimensional calculation cannot establish a universal upper bound, an asymptotic sample lower bound, or a theorem about arbitrary noise. Those require the separate general proofs and scope in [the scientific account](../science/sequential-frontier.md).

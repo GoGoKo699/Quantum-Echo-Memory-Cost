@@ -7,6 +7,8 @@ from collections import deque
 from fractions import Fraction
 import numpy as np
 
+from verify_exact import check_exact, optimum
+
 ATOL = 1e-10
 SEED = 20261217
 
@@ -224,6 +226,9 @@ def check_sequential(d, ensemble, rng):
                 maxerr = max(maxerr, np.linalg.norm(actual-rho0-dif))
                 close(actual-rho0, dif, "sequential fourth-moment identity")
                 close(np.trace(actual), np.trace(rho0), "flag marginal")
+                if r <= d:
+                    budget = np.trace(rho0).real*float(optimum(d, r))
+                    assert trace_norm(actual-rho0)/2 <= budget + ATOL
                 assert np.linalg.eigvalsh(rho0).min() >= -ATOL
                 assert np.linalg.eigvalsh(actual).min() >= -ATOL
                 kappa = r + 1 - (r - 1) / (d*d - 1)
@@ -240,6 +245,8 @@ def check_sequential(d, ensemble, rng):
             close(mass1, 1., "inverse total probability")
             assert e_mass <= r*d + ATOL
             assert tv <= min(1., (1+r*d)/(d*d-1)) + ATOL
+            if r <= d:
+                assert tv <= float(optimum(d, r)) + ATOL
             check_affinities(d, r, affinities)
             fixtures += 1
     print(f"d={d}: {fixtures} seeded instrument fixtures (r through d²); max Frobenius error={maxerr:.3e}")
@@ -280,6 +287,8 @@ def check_dimension_arithmetic():
             lower = Fraction(d*r-1, d*(d+1))
             upper = min(Fraction(1), Fraction(d*r+1,d*d-1))
             assert delta == lower > 0 and lower <= upper
+            assert lower <= optimum(d, r) <= min(upper, Fraction(r, d))
+            assert (lower < optimum(d, r)) == ((d, r) == (2, 1))
             assert delta >= Fraction(r,3*d)
             assert max(p0,p1) <= Fraction(2*r,d)
             assert upper <= Fraction(2*r,d)
@@ -296,7 +305,7 @@ def check_dimension_arithmetic():
 
 
 def check_bell_flag(clifford):
-    """Finite optimum caveat: a qubit with classical gap record can beat
+    """Bell exception. A qubit with classical gap record can beat
     the simple rank-one echo projection.
     """
     i = np.eye(2)
@@ -326,6 +335,7 @@ def main():
         if d == 2:
             check_bell_flag(ensemble)
     check_dimension_arithmetic()
+    check_exact()
     check_confidence()
     from verify_recurrence_sister import check as check_recurrence_sister
     check_recurrence_sister()

@@ -66,6 +66,12 @@ Watrous Section 3.2, equation (3.150) and Theorem 3.24 explain the Bhattacharyya
 
 For the [coherent-carry proof](../science/confidence.md), reverse the direction of the question. Which two classical weight distributions can prepare the two output states from a common list of pure states? Sections 1.1 and 2.1 supply the spectral decomposition and mixture language. [Matsumoto's reverse test](../references/RELATED_WORK.md#reverse-tests-and-adaptive-discrimination) supplies the construction. The auxiliary labels exist only in the proof. Ordinary quantum fidelity and this reverse-test affinity need not agree on noncommuting states.
 
+## Why the negative terms matter
+
+Start with Watrous ``1.1.3 and 3.1.1. Use trace-norm duality to test a matrix against an arbitrary contraction, then use a binary effect to test a difference of states. In the [exact proof](../science/exact-converse.md), the first step bounds the sum of Schmidt coefficients of the return vector. The second keeps the negative terms in the output difference. In the limit where the top Schmidt coefficient reaches one, the rank bound forces all branch weight onto its product direction. Dropping the negative contribution there would miss the exact optimum.
+
+As a check, calculate both strategies for a qubit with no quantum carry. The projection returns with probabilities two thirds and one half. Bell labels match with probabilities one half and one quarter. A larger probability of return under the alternative alone can therefore be misleading.
+
 ## What is new work here?
 
 The book supplies the background on states, channels, measurements and Haar averages. It does **not** supply the project's precise inverse-versus-independent oracle-pair model, a proof of the cut-constrained upper bound by expanding the fourth unitary moment of a general instrument, its cyclic compression construction, or the stated matching pair-complexity result under charged adaptive interpair carry. Read the project's [model](../science/model.md), [sequential frontier](../science/sequential-frontier.md), and [sample complexity](../science/sample-complexity.md) for the precise derived claims. [Parallel and full-memory benchmarks](../science/parallel-and-full-memory.md) and [robustness](../science/robustness.md) contain further project-specific analyses, with their own scopes and unresolved cases.

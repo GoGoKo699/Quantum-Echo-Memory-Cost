@@ -2,23 +2,19 @@
 
 [Model](model.md) · [Sample complexity](sample-complexity.md) · [Parallel and full memory](parallel-and-full-memory.md)
 
-Let $`d\ge 2`$ and $`1\le r\le d`$ be integers, and use the pair ensembles and total variation convention of the [model](model.md). The optimal one-pair distinguishability obeys
+For $`d\ge2`$ and $`1\le r\le d`$, the optimal one-pair total variation in the [sequential model](model.md) is
 
 ```math
-\boxed{\frac{dr-1}{d(d+1)}
-\le D_r(d)\le
-\min\left\{1,\frac{dr+1}{d^2-1}\right\}.}
+D_r(d)=
+\begin{cases}
+1/4 & (d,r)=(2,1),\\
+(dr-1)/[d(d+1)] & \text{otherwise}.
+\end{cases}
 ```
 
-The lower bound is a physical probe-compression protocol. The upper bound permits arbitrary quantum preparation, a complete adaptive instrument with unlimited classical outcomes, fresh local workspace, and all allowed processing after the second call. Together they imply
+The [projection circuit](#achieving-the-leading-coefficient) attains the second value for every width, even when the width does not divide the dimension. The [Bell circuit](#a-finite-dimensional-counterexample) wins for a single qubit with only classical storage. The [exact converse](exact-converse.md) proves that these two protocols suffice. The leading behavior remains $`(r/d)(1+O(1/d))`$ uniformly in width.
 
-```math
-\frac{d-1}{d+1}
-\le \frac{D_r(d)}{r/d}
-\le \frac d{d-1}.
-```
-
-In particular the leading coefficient is one, uniformly over the entire memory range. The argument does not assert an exact finite-dimensional optimum.
+This page derives the general branch formula and the bound obtained by keeping its positive terms. That bound helps with [repeated tests](confidence.md). For the exact optimum we also need the subtracted terms.
 
 ## Converse: arbitrary causal instruments
 
@@ -156,7 +152,7 @@ The second inequality uses the unit vector norm of $`W_x|m\rangle`$. Kraus compl
 \end{aligned}
 ```
 
-Substituting proves the claimed upper bound, with trace distance always at most one. No alphabet-size factor enters this result: the completeness relation accounts for every flag. The argument is stated with a discrete refinement for readability. For a continuous instrument on finite-dimensional input/output spaces, its positive Choi-valued measure has a density relative to its scalar trace measure; apply the same Kraus refinement to that density and replace sums over flags by integrals. All positive-operator and completeness arguments are unchanged. There is no bound on the tester's chosen finite fresh ancillary dimensions.
+Substitution bounds the trace distance by $`\min\{1,(dr+1)/(d^2-1)\}`$. The [sharper bound](exact-converse.md) uses the rank of the entire branch amplitude and the correlation between the positive and negative terms. Completeness accounts for every flag. The argument is stated with a discrete refinement for readability. For a continuous instrument on finite-dimensional input/output spaces, its positive Choi-valued measure has a density relative to its scalar trace measure; apply the same Kraus refinement to that density and replace sums over flags by integrals. All positive-operator and completeness arguments are unchanged. There is no bound on the tester's chosen finite fresh ancillary dimensions.
 
 ## Achieving the leading coefficient
 
@@ -202,7 +198,7 @@ When $`r=d`$ this reduces to the ordinary direct echo: a pure input returns with
 
 ## A finite-dimensional counterexample
 
-The rank-$`r`$ projection construction attains the sharp leading coefficient, but is not an exact optimum at every $`(d,r)`$. The following example uses $`d=2`$ and $`r=1`$. Let $`\Phi=|\Phi_d\rangle\langle\Phi_d|`$ denote a normalized maximally entangled state on the query port and a fresh idler. On the first call, prepare $`|\Phi_d\rangle`$, act with $`U`$ on the port, and measure the output/ idler jointly in a maximally entangled basis associated with an orthogonal unitary basis $`\{Q_a\}`$. Retain only the label $`a`$. On the second call, prepare a fresh maximally entangled pair, apply the second box, and test the basis projector associated with $`Q_a^\dagger`$.
+The only exception to projection optimality in the stated range occurs at $`d=2,r=1`$. Let $`\Phi=|\Phi_d\rangle\langle\Phi_d|`$ denote a normalized maximally entangled state on the query port and a fresh idler. On the first call, prepare $`|\Phi_d\rangle`$, act with $`U`$ on the port, and measure the output and idler jointly in a maximally entangled basis associated with an orthogonal unitary basis $`\{Q_a\}`$. Retain only the label $`a`$. On the second call, prepare a fresh maximally entangled pair, apply the second box, and test the basis projector associated with $`Q_a^\dagger`$.
 
 For qubits an orthogonal unitary basis is given by the four Pauli matrices (global phases are immaterial). More generally normalized Choi overlaps give
 
@@ -212,6 +208,6 @@ p(a\mid U)=|\mathrm{Tr}(Q_a^\dagger U)|^2/d^2.
 
 The conditional probability that the matching inverse label appears under $`H_1`$ equals $`p(a\mid U)`$. The Haar moment above implies $`\mathbb E|\mathrm{Tr} U|^4=2`$ for $`d\ge2`$: the two diagonal contributions each sum to $`d^2/(d^2-1)`$ after the indices of the traces are contracted, and the two off-diagonal contributions each subtract $`1/(d^2-1)`$. Haar invariance gives the same fourth moment for $`Q_a^\dagger U`$. Thus the average label-match probability under $`H_1`$ is $`2/d^2`$, and under $`H_0`$ it is $`1/d^2`$, because the two labels are independent and uniform under the null. For $`d=2`$ these are $`1/2`$ and $`1/4`$.
 
-Both query ancillas are fresh and consumed locally, and no quantum system crosses the cut. The binary event therefore gives $`D_1(2)\ge 1/4`$, strictly exceeding the rank-one projected echo's value of $`1/6`$. This counterexample shows why we claim the uniform asymptotic frontier, not a particular finite optimal instrument.
+Both query ancillas are fresh and consumed locally, and no quantum system crosses the cut. The binary event therefore gives $`D_1(2)\ge 1/4`$, strictly exceeding the rank-one projected echo's value of $`1/6`$. The [classical-record bound](exact-converse.md#when-only-a-classical-flag-survives) proves equality.
 
 All calculations here only require the mixed moment of degree two in entries of $`U`$ and two in their complex conjugates, or the corresponding first moment for independent boxes. They therefore remain exact for an exact unitary 2-design, rather than relying on ideal Haar random gate synthesis in an experimental setting.
