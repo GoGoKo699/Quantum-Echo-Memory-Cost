@@ -26,3 +26,9 @@ The textbook is the conceptual and mathematical foundation, not the source of th
 - [Forward-only spectral recurrence](../science/recurrence-sister.md): apply the same coherent cut and block instruments to balanced second versus fourth roots of a single fixed hidden unitary; distinguish the new threshold proof from the original echo law.
 
 The 30 milestones are project-defined, not a syllabus attributed to Watrous. They culminate in auditing exactly what the project proves, which larger memory widths remain open, and what its assumptions rule out.
+
+## Exact echo advantage through partial dephasing
+
+Write down the four possible pinching masks for two stored bits. How many coherent basis labels remain in each block? Average the return score only after optimizing for a fixed mask.
+
+[Starting result](../science/sequential-frontier.md) · [Solution](../science/pinched-memory.md) · [Finite example](../verification/check_pinched_memory.py)

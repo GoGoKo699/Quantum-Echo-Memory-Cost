@@ -211,3 +211,7 @@ The conditional probability that the matching inverse label appears under $`H_1`
 Both query ancillas are fresh and consumed locally, and no quantum system crosses the cut. The binary event therefore gives $`D_1(2)\ge 1/4`$, strictly exceeding the rank-one projected echo's value of $`1/6`$. The [classical-record bound](exact-converse.md#when-only-a-classical-flag-survives) proves equality.
 
 All calculations here only require the mixed moment of degree two in entries of $`U`$ and two in their complex conjugates, or the corresponding first moment for independent boxes. They therefore remain exact for an exact unitary 2-design, rather than relying on ideal Haar random gate synthesis in an experimental setting.
+
+## Exact echo advantage through partial dephasing
+
+For any random subset of stored memory qubits dephased in a fixed product basis, the best single-pair echo advantage equals the average ideal advantage of the surviving dimensions, even when the subset is hidden. See the [derivation and assumptions](pinched-memory.md).
