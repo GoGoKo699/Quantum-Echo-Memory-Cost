@@ -100,3 +100,10 @@ The numerical checks independently enumerate exact low-dimensional unitary desig
 ## Purpose
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
+
+## Exact echo advantage through partial dephasing
+
+For any random subset of stored memory qubits dephased in a fixed product basis, the best single-pair echo advantage equals the average ideal advantage of the surviving dimensions, even when the subset is hidden.
+
+[Proof and scope](science/pinched-memory.md) · [Reproduce the calculation](verification/README.md#pinched-memory)
+

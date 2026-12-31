@@ -47,3 +47,26 @@ follow from the [scientific account](../science/README.md), including the
 [sequential frontier](../science/sequential-frontier.md) and
 [parallel and full-memory benchmarks](../science/parallel-and-full-memory.md).
 The [confidence argument](../science/confidence.md) proves the lower bound for arbitrary coherent adaptation. The matrix tests exercise its single-step inequalities.
+
+## pinched-memory
+
+[Proof](../science/pinched-memory.md) · [Script](check_pinched_memory.py)
+
+Five-level system, four retained levels, physical dephasing masks on two stored bits, cyclic window encoding. Sum the return probability directly over six mutually unbiased bases, all five windows and each pinching mask. The bases supply an exact state two-design. Numerical phases permit 1e-12 absolute error.
+
+Run with Python 3.11 or later at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_pinched_memory.py
+```
+
+Expected output follows.
+
+```text
+0 0.633333333
+1 0.3
+2 0.3
+3 0.133333333
+```
+
+Finite example checks equality for each mask with an inverse gate. The ideal memory converse supplies optimality for arbitrary testers with d at least three.
